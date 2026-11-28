@@ -171,8 +171,8 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
       Mini bosses get a bigger framed plate.</p></div>
     <div class="card"><h4>Attacks you can see coming</h4><p>Big attacks draw a shape on the ground first (a circle, a cone, a line). Step out of it before it fills
       up. What hits you is exactly the shape you saw.</p></div>
-    <div class="card"><h4>Boss bar</h4><p>A boss shows a bar at the top of the screen with its phases, its cast and its helpers. A world boss also
-      gets an announcement for the whole server.</p></div>
+    <div class="card"><h4>Boss bar</h4><p>A boss shows a bar at the top of the screen with its phases, its cast and its helpers. A world boss is
+      also announced to the whole server with a small card at the top left: who it is and how far away. The same card says who beat it.</p></div>
     <div class="card"><h4>Loot and records</h4><p>After a boss fight a window shows what you got and a board shows who did the most. Best times
       are kept: players see them with <code>/spawnmenu</code> (Records).</p></div>
   </div>
@@ -180,11 +180,13 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
     <figure><img src="img/hud_plates.webp" alt="Name plates over goblins with health bars and a cast" loading="lazy"><figcaption>Name plates: level, health, armour, the cast and effects.</figcaption></figure>
     <figure><img src="img/hud_boss_bar.webp" alt="The boss bar of the Greedy Goblin" loading="lazy"><figcaption>The bar of a mini boss with its cast.</figcaption></figure>
     <figure><img src="img/hud_troll_bar.webp" alt="The world boss bar of the Troll Lord" loading="lazy"><figcaption>The world boss bar.</figcaption></figure>
+    <figure><img src="img/hud_troll_card.webp" alt="The small card at the top left: the Troll Lord has appeared, 3.7 km away" loading="lazy"><figcaption>The world boss announcement: a small card at the top left.</figcaption></figure>
     <figure><img src="img/hud_board.webp" alt="The damage board after a fight" loading="lazy"><figcaption>Who did the most damage.</figcaption></figure>
     <figure><img src="img/hud_loot.webp" alt="The loot window of the Troll Lord" loading="lazy"><figcaption>The loot window after a boss.</figcaption></figure>
     <figure><img src="img/hud_toasts.webp" alt="Messages at the side of the screen" loading="lazy"><figcaption>Short messages: a boss wakes up, a warband is called.</figcaption></figure>
   </div>
-  <figure class="pic"><img src="img/hud_troll_defeated.webp" alt="The Troll Lord defeated banner" loading="lazy"><figcaption>The banner when the Troll Lord falls.</figcaption></figure>
+  <figure class="pic"><img src="img/hud_troll_card_defeated.webp" alt="The card when the Troll Lord is defeated, with who beat him" loading="lazy"><figcaption>The card when the Troll Lord falls (who beat him).
+    Prefer the big banner? Set <code>Config.World.Announce.Style = 'splash'</code>.</figcaption></figure>
   <h3>Effects from monster attacks</h3>
   <p>Some attacks put an effect on you. Get out of the warning shape on the ground to avoid it.</p>
   <div class="fx" id="fxPlayer"></div>
@@ -234,7 +236,7 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
     pictures (or <b>Start the tour</b>) to learn each part. Changes are saved on the server and work at once.</p>
   <div class="tabs" data-group="menu">
     <button type="button" class="on" data-tab="roster">Roster</button><button type="button" data-tab="spots">Spots</button>
-    <button type="button" data-tab="more">Groups &amp; loot</button><button type="button" data-tab="bosses">World boss</button><button type="button" data-tab="plates">Name plates</button>
+    <button type="button" data-tab="more">Groups &amp; loot</button><button type="button" data-tab="bosses">World boss</button><button type="button" data-tab="plates">Name plates</button><button type="button" data-tab="sounds">Sounds</button>
   </div>
   <div class="tabpane on" data-group="menu" data-tab="roster">
     <p><b>Monsters &rarr; Roster</b>: every monster as a card. Spawn one to test it, open the editor with the pencil, add a new one with <b>+ New</b>.</p>
@@ -261,6 +263,16 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
     <p><b>Settings &rarr; Nameplates</b>: what the plates over monsters show for everyone (name, level, health numbers, a background ...). Players can
       change their own view in <b>/spawnmenu &rarr; Display</b> if you allow it.</p>
     <figure class="pic"><img src="img/plates_settings.webp" alt="The Nameplates settings with a preview" loading="lazy"><figcaption>Settings &rarr; Nameplates, with a live preview.</figcaption></figure>
+  </div>
+  <div class="tabpane" data-group="menu" data-tab="sounds">
+    <p><b>Settings &rarr; Sounds</b>: every sound of the pack, in groups: the world boss announcement, the boss sounds and the game sounds. Each one has
+      a <b>volume</b> slider (0 - 200 %), its <b>file</b> and <b>Test</b>. <b>Your own sounds</b> at the bottom: <b>+ Add a sound</b> gives a sound a
+      name and a file, and the monster and boss editors can then pick it. <b>Save for everyone</b> works for every player at once, no restart.</p>
+    <figure class="pic"><img src="img/sounds.webp" alt="Settings, Sounds: volume, file and Test for every sound" loading="lazy"><figcaption>Settings &rarr; Sounds: the built-in sounds.</figcaption></figure>
+    <figure class="pic"><img src="img/sounds_own.webp" alt="Your own sounds: a name, a file, a volume, Test and Remove, and + Add a sound" loading="lazy"><figcaption>Your own sounds: + Add a sound, then pick them in the editors.</figcaption></figure>
+    <p class="note">A new sound file goes into <code>rklspawnmonster/html/sounds/</code> (<code>.ogg</code>, <code>.mp3</code> or <code>.wav</code>) and needs
+      <b>one restart</b> of the server before players can hear it: FiveM sends files to the players when the resource starts. Every player can still
+      turn the monster and boss sounds down for themselves in <b>/spawnmenu &rarr; Settings &rarr; My screen &rarr; Sound</b>.</p>
   </div>
 </section>
 
@@ -511,7 +523,7 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
 <script src="assets/roster.js?v=1"></script>
 <script src="assets/spells.js?v=1"></script>
 <script src="assets/icons.js?v=1"></script>
-<script src="assets/visual.js?v=2"></script>
-<script src="assets/guide.js?v=4"></script>
+<script src="assets/visual.js?v=3"></script>
+<script src="assets/guide.js?v=5"></script>
 </body>
 </html>

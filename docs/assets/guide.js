@@ -49,6 +49,11 @@
     ['Config.Commands.MenuKey', 'none', 'Put a key here to open /spawnmenu with a key (players can change it in their FiveM key settings).'],
     ['Config.Admin.Groups', 'admin, superadmin, owner ...', 'Framework groups that count as admin when you have no add_ace line.'],
     ['Config.Editor.AddonPeds.Enabled', 'true', 'Leave on: it lets the editor use models from your other resources.'],
+    ['Config.World.Announce.Style', "'card'", "'card' = the world boss announcement is a small card at the top left. 'splash' = the big banner across the screen."],
+    ['Config.Ui.BossHud.Chip.Enabled', 'false', 'true = a small world boss line at the top left with its health and distance (e.g. Troll Lord 63 % 1.2 km).'],
+    ['Config.Sound.Admin.Enabled', 'true', 'false = sounds can only be changed in config.lua (Settings -> Sounds shows a note).'],
+    ['Config.Sound.Admin.MaxCustom', '32', 'How many own sounds Settings -> Sounds may add.'],
+    ['Config.Sound.Cues.<name>.volume', '1.0', 'A sound\'s volume in the file (0 - 2). The game\'s Settings -> Sounds changes it too.'],
   ];
   const FAQ = [
     ['A monster card says its model is missing', 'The ped pack is not started. Check that <code>ensure [peds]</code> (or the pack\'s folder) is in server.cfg, then restart the whole server. A monster whose model is missing simply waits; it never breaks anything.'],
@@ -59,6 +64,7 @@
     ['The portal says "the fight has started"', 'That round is already running; you can only walk in while the arena is open. Wait for it to end, then open a new portal.'],
     ['I fell off the arena map', 'You are put back on the start point by yourself. If your game closed while you were up there, you are put back where you came from when you join again.'],
     ['Can players start the arena rounds themselves?', 'Yes: set <code>Config.Arena.AdminOnlyStart = false</code> in config.lua. A round then starts 20 seconds after the first player joined.'],
+    ['My new sound file does not play', 'Restart the whole server once after you put a file in <code>html/sounds/</code>: players only get files that were there when the resource started. Check the name: letters, numbers, <code>_</code> or <code>-</code>, ending <code>.ogg</code>, <code>.mp3</code> or <code>.wav</code>. Settings &rarr; Sounds tells you when the file is not found.'],
     ['Where are my changes saved? Will an update delete them?', 'In the <code>data</code> folder inside rklspawnmonster. Updates never overwrite it; keep it when you copy a new version.'],
     ['How do I undo my edits on a monster?', 'Open its editor and press <b>Revert</b>: it goes back to the values in the files.'],
     ['Can I use my own ped models?', 'Yes. Start your ped pack, then <b>Roster &rarr; + New</b>: it shows under <b>Addon peds</b> in the Model step. See <a href="#make">Make your own monster</a> and <a href="#how-ownped">Use a ped from my own pack</a>.'],
