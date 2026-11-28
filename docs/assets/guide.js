@@ -1,0 +1,304 @@
+/* RKL Spawn Monster guide: install checklist, monster catalog, arena helpers, commands / settings tables, fixes, search. */
+(function () {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const en = (v) => (v && typeof v === 'object' ? (v.en || '') : String(v == null ? '' : v));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('rklsmguide.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('rklsmguide.' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } },
+  };
+  const R = window.ROSTER || { rows: [], groups: [] };
+
+  // ------------------------------------------------------------------ reference data
+  const TIER = { beast: 'Normal', elite: 'Elite', miniboss: 'Mini boss', boss: 'Boss', worldboss: 'World boss', minion: 'Minion' };
+  const KIND = { melee: 'hit', ring: 'circle around it', cone: 'cone in front', line: 'line', circle: 'circle on the ground', buff: 'power-up',
+    summon: 'calls helpers', dash: 'charge', leap: 'leap', projectile: 'thrown', aura: 'aura', heal: 'heals', multi: 'many hits' };
+  const GROUP_TEXT = {
+    goblin_patrol: 'A few goblins walking together. Good for roads and camps.',
+    goblin_warband: 'The Greedy Goblin with his goblins around him: a small boss fight.',
+  };
+  const COMMANDS = [
+    ['/spawnmenu', 'admin + players', 'Admins: the admin menu. Players: their own pages (Records, and the Bestiary if you turn it on).'],
+    ['/spawnmob <name> [count]', 'admin', 'Spawns monsters at your feet, e.g. /spawnmob goblin_shaman 2. In the console: spawnmob <name> <count> <x> <y> <z>.'],
+    ['/spawnboss trolllord here', 'admin', 'Spawns the Troll Lord next to you.'],
+    ['/bossmenu', 'admin', 'Opens the menu on the Bosses page.'],
+    ['/arena open <name> [radius]', 'admin', 'Opens a simple arena ring around you with that boss (mini bosses and bosses).'],
+    ['/arena start [id]  /arena stop [id]', 'admin', 'Starts or stops an arena round.'],
+    ['/arena list', 'admin', 'Lists the arenas that are open.'],
+    ['/arenajoin [id]', 'players', 'Joins the nearest open arena ring (portals: walk to the gate and press E instead).'],
+    ['/arenaleave', 'players', 'Leaves your arena round. From a portal arena you come back out of the portal.'],
+    ['/arenastats', 'players', 'Shows the best arena times.'],
+    ['/smreset', 'admin + console', 'Clears every monster and starts the system again without a server restart. Spots fill again by themselves.'],
+  ];
+  const CONFIG = [
+    ['Config.Arena.Enabled', 'true', 'The arena on or off (the Arena tab, rings and portals).'],
+    ['Config.Arena.AdminOnlyStart', 'true', 'true = an admin presses Start. false = a round starts by itself LobbyMs after the first player joined.'],
+    ['Config.Arena.LobbyMs', '20000', 'With AdminOnlyStart = false: how long to wait for more players (in ms; 20000 = 20 seconds).'],
+    ['Config.Arena.CountdownS', '10', 'The countdown before the boss appears (seconds).'],
+    ['Config.Arena.TimeLimitMs', '600000', 'How long a round may last (ms; 600000 = 10 minutes). The boss gets angrier near the end.'],
+    ['Config.Arena.NonLethal', 'true', 'Players in the arena are knocked out instead of killed.'],
+    ['Config.Arena.HpScalePerPlayer', '0.6', 'More players = a tougher boss: +60 % health for each extra player.'],
+    ['Config.Arena.Map.Center', 'over the sea', 'Where the arena map floats (x, y, z). Change it only if something of yours is already there.'],
+    ['Config.Arena.Map.ReturnMs', '6000', 'How long after the round players come back out of the portal (ms).'],
+    ['Config.Arena.Map.FallM', '15', 'Fall this far under the floor and you are put back on the start point.'],
+    ['Config.Arena.Map.Default', "'colosseum'", 'The map a portal uses when you pick none.'],
+    ['Config.Arena.Map.MaxProps', '48', 'How many props one arena map may have.'],
+    ['Config.Commands.MenuKey', 'none', 'Put a key here to open /spawnmenu with a key (players can change it in their FiveM key settings).'],
+    ['Config.Admin.Groups', 'admin, superadmin, owner ...', 'Framework groups that count as admin when you have no add_ace line.'],
+    ['Config.Editor.AddonPeds.Enabled', 'true', 'Leave on: it lets the editor use models from your other resources.'],
+  ];
+  const FAQ = [
+    ['A monster card says its model is missing', 'The ped pack is not started. Check that <code>ensure [peds]</code> (or the pack\'s folder) is in server.cfg, then restart the whole server. A monster whose model is missing simply waits; it never breaks anything.'],
+    ['/spawnmenu says I have no permission', 'Add <code>add_ace group.admin rklspawnmonster.admin allow</code> to server.cfg and make sure you are in group.admin, or be in one of your framework\'s admin groups. Restart after.'],
+    ['After an update players see old things or freeze at join', 'Restart the <b>whole server</b> and let everyone rejoin. Never restart only the resource while players are online.'],
+    ['My spawn spot stays empty', 'Open <b>Monsters &rarr; Spots</b> and read the <b>Why not spawning</b> column. Common reasons: nobody is within the wake range, the spot only works at certain hours, or the spot is switched off.'],
+    ['The Troll Lord never comes by himself', 'The world boss timetable starts <b>off</b>. Give him at least one spawn point (World Boss &rarr; Spawn points &rarr; Use my position) and switch the schedule on (World Boss &rarr; Schedule &rarr; Save).'],
+    ['The portal says "the fight has started"', 'That round is already running; you can only walk in while the arena is open. Wait for it to end, then open a new portal.'],
+    ['I fell off the arena map', 'You are put back on the start point by yourself. If your game closed while you were up there, you are put back where you came from when you join again.'],
+    ['Can players start the arena rounds themselves?', 'Yes: set <code>Config.Arena.AdminOnlyStart = false</code> in config.lua. A round then starts 20 seconds after the first player joined.'],
+    ['Where are my changes saved? Will an update delete them?', 'In the <code>data</code> folder inside rklspawnmonster. Updates never overwrite it; keep it when you copy a new version.'],
+    ['How do I undo my edits on a monster?', 'Open its editor and press <b>Revert</b>: it goes back to the values in the files.'],
+    ['Can I use my own ped models?', 'Yes. <b>+ New</b> in the Roster, type the model name, <b>Check</b>, <b>Look</b>, <b>Use this look</b>, save. The resource with the model must be started.'],
+    ['Lots of monsters: is it heavy?', 'Spots far from players cost nothing (wake range), monsters far away sleep, and the fights are counted on the server. It is built and tested for 200 players.'],
+  ];
+
+  // ------------------------------------------------------------------ copy buttons
+  function addCopy(pre) {
+    if (pre.querySelector('.copy')) return;
+    const b = document.createElement('button');
+    b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', () => {
+      const text = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+      const done = () => { b.textContent = 'Copied'; b.classList.add('done'); setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); else fallback(text, done);
+    });
+    pre.appendChild(b);
+  }
+  function fallback(text, done) {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    t.remove();
+  }
+
+  // ------------------------------------------------------------------ theme + nav + tabs
+  function initTheme() {
+    const saved = store.get('theme', null);
+    if (saved) document.documentElement.dataset.theme = saved;
+    $('#themeBtn').addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      store.set('theme', next);
+    });
+  }
+  function initNav() {
+    const side = $('.side');
+    $('#menuBtn').addEventListener('click', () => side.classList.toggle('open'));
+    $$('.side a').forEach((a) => a.addEventListener('click', () => side.classList.remove('open')));
+    const links = new Map($$('.side a[href^="#"]').map((a) => [a.getAttribute('href').slice(1), a]));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.classList.remove('on'));
+          const a = links.get(e.target.id);
+          if (a) a.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    $$('main section[id]').forEach((s) => obs.observe(s));
+  }
+  function initTabs() {
+    $$('.tabs').forEach((tabs) => {
+      const group = tabs.dataset.group;
+      $$('button', tabs).forEach((b) => b.addEventListener('click', () => {
+        $$('button', tabs).forEach((x) => x.classList.toggle('on', x === b));
+        $$('.tabpane[data-group="' + group + '"]').forEach((p) => p.classList.toggle('on', p.dataset.tab === b.dataset.tab));
+      }));
+    });
+  }
+
+  // ------------------------------------------------------------------ install checklist
+  function initInstall() {
+    const steps = $$('#installSteps > li');
+    const done = store.get('install', {});
+    const bar = $('#installBar div');
+    const label = $('#installCount');
+    const update = () => {
+      const n = steps.filter((li) => li.classList.contains('done')).length;
+      bar.style.width = (100 * n / steps.length) + '%';
+      label.textContent = n + ' of ' + steps.length + ' done';
+    };
+    steps.forEach((li, i) => {
+      const box = $('input[type=checkbox]', li);
+      if (!box) return;
+      box.checked = !!done[i];
+      li.classList.toggle('done', box.checked);
+      box.addEventListener('change', () => { done[i] = box.checked; store.set('install', done); li.classList.toggle('done', box.checked); update(); });
+    });
+    $('#installReset').addEventListener('click', () => {
+      store.set('install', {});
+      steps.forEach((li) => { li.classList.remove('done'); const b = $('input[type=checkbox]', li); if (b) b.checked = false; });
+      update();
+    });
+    update();
+  }
+
+  // ------------------------------------------------------------------ the monsters
+  const fmt = (n) => (n == null ? '-' : Number(n).toLocaleString('en-US'));
+  function abilityList(r) {
+    const byPhase = {};
+    r.abilities.forEach((a) => { const p = a.phase || 1; (byPhase[p] = byPhase[p] || []).push(a); });
+    return Object.keys(byPhase).sort().map((p) => (r.phases > 1 ? '<h4>' + (p === '1' ? 'From the start' : 'Phase ' + p) + '</h4>' : '') +
+      '<ul class="ab">' + byPhase[p].map((a) => '<li>' + esc(en(a)) + (a.kind && KIND[a.kind] ? ' <span class="count">(' + esc(KIND[a.kind]) + ')</span>' : '') + '</li>').join('') + '</ul>').join('');
+  }
+  function openMonster(key) {
+    const r = R.rows.find((x) => x.key === key);
+    if (!r) return;
+    const img = key === 'trolllord' ? '<img src="img/trolllord_card.webp" alt="">' : '';
+    $('#monBody').innerHTML = '<div class="dlg-head">' + img + '<div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(en(r.name)) + '</b>' +
+      '<div class="count">' + esc(en(r.title)) + '</div><div class="meta" style="display:flex;gap:6px;margin-top:6px"><span class="tierchip ' + esc(r.tier) + '">' + esc(TIER[r.tier] || r.tier) +
+      '</span><span class="tag">Level ' + esc(r.level) + '</span><span class="tag">' + fmt(r.hp) + ' HP</span><span class="tag">' + esc(r.element) + '</span></div></div>' +
+      '<button type="button" class="iconbtn" id="monClose" aria-label="Close" style="margin-left:auto">&times;</button></div>' +
+      '<div class="dlg-body"><p class="count">Spawn it: <code>/spawnmob ' + esc(key) + '</code>' + (key === 'trolllord' ? ' &middot; <code>/spawnboss trolllord here</code>' : '') +
+      '. These are the starting values; change them in its editor.</p><h4>Attacks (' + r.abilities.length + ')</h4>' + abilityList(r) + '</div>';
+    $('#monClose').addEventListener('click', () => $('#monDlg').close());
+    const d = $('#monDlg');
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  }
+  function initMonsters() {
+    const grid = $('#monsterGrid');
+    let tier = 'all';
+    const gob = R.rows.filter((r) => r.key !== 'trolllord');
+    const draw = () => {
+      grid.innerHTML = gob.filter((r) => tier === 'all' || r.tier === tier).map((r) =>
+        '<button type="button" class="mcard" data-k="' + esc(r.key) + '"><div class="mh"><b>' + esc(en(r.name)) + '</b><span class="lv">Lv ' + esc(r.level) + '</span></div>' +
+        '<div class="tt">' + esc(en(r.title)) + '</div><div class="meta"><span class="tierchip ' + esc(r.tier) + '">' + esc(TIER[r.tier] || r.tier) + '</span>' +
+        '<span class="tag">' + fmt(r.hp) + ' HP</span><span class="tag">' + r.abilities.length + ' attacks</span></div></button>').join('');
+    };
+    draw();
+    grid.addEventListener('click', (e) => { const c = e.target.closest('.mcard'); if (c) openMonster(c.dataset.k); });
+    $('#tierChips').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      tier = b.dataset.t;
+      $$('.chip', $('#tierChips')).forEach((c) => c.classList.toggle('on', c === b));
+      draw();
+    });
+    $('#monDlg').addEventListener('click', (e) => { if (e.target.id === 'monDlg') e.target.close(); });
+    const rowOf = (k) => R.rows.find((x) => x.key === k);
+    $('#groupTbl tbody').innerHTML = (R.groups || []).map((g) => {
+      const l = g.leader && rowOf(g.leader);
+      return '<tr><td><b>' + esc(en(g.name)) + '</b></td><td>' + (l ? esc(en(l.name)) : 'none (a pack)') + '</td><td>' + esc(GROUP_TEXT[g.key] || '') + '</td></tr>';
+    }).join('');
+    const troll = rowOf('trolllord');
+    if (troll) $('#trollAbilities').innerHTML = abilityList(troll) + '<p class="count"><a href="#" id="trollOpen">Open his card</a></p>';
+    const to = $('#trollOpen');
+    if (to) to.addEventListener('click', (e) => { e.preventDefault(); openMonster('trolllord'); });
+  }
+
+  // ------------------------------------------------------------------ arena helpers
+  function initSolo() {
+    const steps = $$('#soloSteps > li');
+    let done = store.get('solo', 0);
+    const draw = () => steps.forEach((li, i) => { li.classList.toggle('done', i < done); li.classList.toggle('now', i === done); });
+    steps.forEach((li, i) => li.addEventListener('click', () => { done = i < done ? i : i + 1; store.set('solo', done); draw(); }));
+    draw();
+  }
+  function initRing() {
+    const svg = $('#ringSvg');
+    const box = $('#ringSizes');
+    if (!svg || !box) return;
+    const SIZES = [{ id: 's', name: 'Small', r: 16, n: 12 }, { id: 'm', name: 'Medium', r: 22, n: 16 }, { id: 'l', name: 'Large', r: 30, n: 20 }];
+    const PIECES = ['gate', 'arches', 'banner', 'arches', 'plain', 'arches', 'banner', 'arches'];
+    const COL = { arches: '#c9a46a', plain: '#9a9184', banner: '#b8323a', gate: '#7a5230' };
+    const draw = (s) => {
+      const k = 44 / 30;
+      const R0 = s.r * k, R1 = (s.r + 2.6) * k;
+      let out = '<circle r="' + R0 + '" fill="#b49b74" stroke="#6d5c45"/><circle r="' + (0.3 * R0) + '" fill="none" stroke="#ffb347" stroke-width="1"/>';
+      for (let i = 0; i < s.n; i++) {
+        const d = 2 * Math.PI / s.n, a0 = i * d - d / 2 + 0.02, a1 = i * d + d / 2 - 0.02;
+        const p = (r, a) => (r * Math.cos(a)).toFixed(2) + ',' + (-r * Math.sin(a)).toFixed(2);
+        out += '<path d="M' + p(R1, a0) + ' A' + R1 + ',' + R1 + ' 0 0 0 ' + p(R1, a1) + ' L' + p(R0, a1) + ' A' + R0 + ',' + R0 + ' 0 0 1 ' + p(R0, a0) + 'Z" fill="' + COL[PIECES[i % PIECES.length]] + '" stroke="#2a2520" stroke-width=".4"/>';
+      }
+      out += '<polygon points="' + (R0 - 6) + ',0 ' + (R0 - 1) + ',-3 ' + (R0 - 1) + ',3" fill="#4fc3ff"/>';
+      svg.innerHTML = out;
+      $('#ringText').innerHTML = '<b>' + s.name + '</b>: a floor of ' + (s.r * 2) + ' m across and a ring of <b>' + s.n + ' wall slots</b>. ' +
+        (s.id === 's' ? 'Tight and fast: good for one boss and a few players.' : s.id === 'm' ? 'The Colosseum\'s size: room for a boss and its helpers.' : 'Big fights with many players.');
+      $$('button', box).forEach((b) => b.classList.toggle('primary', b.dataset.s === s.id));
+    };
+    box.innerHTML = SIZES.map((s) => '<button type="button" class="btn" data-s="' + s.id + '">' + s.name + ' (' + s.r + ' m)</button>').join('');
+    box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) draw(SIZES.find((s) => s.id === b.dataset.s)); });
+    draw(SIZES[1]);
+  }
+
+  // ------------------------------------------------------------------ tables + fixes
+  function tableFilter(input, rows, draw) {
+    input.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); draw(rows.filter((r) => !q || r.join(' ').toLowerCase().includes(q))); });
+    draw(rows);
+  }
+  function initTables() {
+    tableFilter($('#cmdSearch'), COMMANDS, (rows) => {
+      $('#cmdTbl tbody').innerHTML = rows.map((r) => '<tr><td><code>' + esc(r[0]) + '</code></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('');
+    });
+    tableFilter($('#cfgSearch'), CONFIG, (rows) => {
+      $('#cfgTbl tbody').innerHTML = rows.map((r) => '<tr><td><code>' + esc(r[0]) + '</code></td><td><code>' + esc(r[1]) + '</code></td><td>' + esc(r[2]) + '</td></tr>').join('');
+    });
+    $('#faqList').innerHTML = FAQ.map((f, i) => '<details class="recipe" id="faq-' + i + '"><summary><span>' + esc(f[0]) + '</span></summary><div><p>' + f[1] + '</p></div></details>').join('');
+  }
+
+  // ------------------------------------------------------------------ global search
+  function initSearch() {
+    const input = $('#q');
+    const box = $('#results');
+    let sel = -1;
+    const sections = $$('main section[id]').map((s) => ({ id: s.id, title: (($('h2', s) || $('h1', s) || {}).textContent || s.id).trim(), text: s.textContent.toLowerCase() }));
+    const run = () => {
+      const q = input.value.trim().toLowerCase();
+      sel = -1;
+      if (q.length < 2) { box.classList.remove('open'); return; }
+      const out = [];
+      (window.GUIDE_EXTRA || []).filter((x) => (x.title + ' ' + x.sub + ' ' + (x.text || '')).toLowerCase().includes(q)).slice(0, 6)
+        .forEach((x) => out.push({ href: x.href, title: x.title, sub: x.sub }));
+      R.rows.filter((r) => (en(r.name) + ' ' + en(r.title) + ' ' + r.key).toLowerCase().includes(q)).slice(0, 5)
+        .forEach((r) => out.push({ href: r.key === 'trolllord' ? '#troll' : '#monsters', title: en(r.name), sub: 'Monster · ' + (TIER[r.tier] || r.tier) + ' · level ' + r.level, mon: r.key }));
+      COMMANDS.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4).forEach((r) => out.push({ href: '#commands', title: r[0], sub: 'Command · ' + r[2] }));
+      CONFIG.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4).forEach((r) => out.push({ href: '#config', title: r[0], sub: 'Setting · ' + r[2] }));
+      FAQ.filter((f) => (f[0] + ' ' + f[1]).toLowerCase().includes(q)).slice(0, 3).forEach((f) => out.push({ href: '#faq-' + FAQ.indexOf(f), title: f[0], sub: 'Problem & fix' }));
+      sections.filter((s) => s.text.includes(q)).slice(0, 5).forEach((s) => out.push({ href: '#' + s.id, title: s.title, sub: 'Section' }));
+      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.mon ? ' data-mon="' + esc(o.mon) + '"' : '') + '>' + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
+        '<a href="#faq">Nothing found<small>Try Problems &amp; fixes</small></a>';
+      box.classList.add('open');
+    };
+    input.addEventListener('input', run);
+    input.addEventListener('focus', run);
+    input.addEventListener('keydown', (e) => {
+      const items = $$('a', box);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach((a, i) => a.classList.toggle('sel', i === sel));
+      } else if (e.key === 'Enter' && items.length) {
+        (items[sel] || items[0]).click();
+      } else if (e.key === 'Escape') { box.classList.remove('open'); input.blur(); }
+    });
+    box.addEventListener('click', (e) => {
+      const a = e.target.closest('a'); if (!a) return;
+      box.classList.remove('open');
+      if (a.dataset.mon) setTimeout(() => openMonster(a.dataset.mon), 350);
+      const h = a.getAttribute('href');
+      if (h.startsWith('#faq-')) setTimeout(() => { const d = $(h); if (d) d.open = true; }, 50);
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.search')) box.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); input.focus(); }
+    });
+  }
+
+  // ------------------------------------------------------------------ boot
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme(); initNav(); initTabs(); initInstall(); initMonsters(); initSolo(); initRing(); initTables(); initSearch();
+    $$('pre').forEach(addCopy);
+  });
+})();

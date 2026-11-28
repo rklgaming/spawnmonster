@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Spawn Monster Guide</title>
+<meta name="description" content="Step-by-step guide for RKL Spawn Monster (free pack: the goblins and the Troll Lord) for FiveM, in plain words: install, how it plays, the monsters, the admin menu, the arena portal and its map editor, how-tos without coding, and fixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/guide.css?v=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26l4-14 6 6 6-6 4 14z' fill='%23d8b25a'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23d8b25a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#overview">RKL <span>Spawn Monster</span> <small>Guide</small></a>
+  <span class="badge">free pack &middot; 4.23</span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search: how to, monsters, arena, words ... ( / )" autocomplete="off" aria-label="Search the guide">
+    <div class="results" id="results"></div>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Light or dark">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
+</header>
+
+<div class="wrap">
+<nav class="side" aria-label="Sections">
+  <div class="grp">Start</div>
+  <a href="#overview"><span class="num">1</span>Start here</a>
+  <a href="#install"><span class="num">2</span>Install, step by step</a>
+  <a href="#players"><span class="num">3</span>How it plays</a>
+  <div class="grp">The monsters</div>
+  <a href="#monsters"><span class="num">4</span>The goblins</a>
+  <a href="#troll"><span class="num">5</span>The Troll Lord</a>
+  <div class="grp">Server owners</div>
+  <a href="#menu"><span class="num">6</span>The admin menu</a>
+  <a href="#arena"><span class="num">7</span>Arena portal &amp; maps</a>
+  <a href="#look"><span class="num">8</span>Add a monster (Look)</a>
+  <a href="#howto"><span class="num">9</span>How to ... (no coding)</a>
+  <a href="#commands"><span class="num">10</span>Commands</a>
+  <a href="#config"><span class="num">11</span>Settings files</a>
+  <div class="grp">Help</div>
+  <a href="#faq"><span class="num">12</span>Problems &amp; fixes</a>
+  <a href="#glossary"><span class="num">13</span>Words explained</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ OVERVIEW -->
+<section id="overview">
+  <div class="hero">
+    <h1>RKL Spawn Monster</h1>
+    <p class="lead">Monsters for your FiveM server that fight like an MMO: they have levels, health bars, attacks you can see coming,
+      groups with a leader, and a boss with phases. You place them, change them and test them from one in-game menu,
+      <b>without coding</b>. This free pack comes with <b>the goblins</b> and <b>the Troll Lord</b> world boss.</p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>goblins (levels 5 to 23)</span></div>
+      <div class="stat"><b>1</b><span>world boss: the Troll Lord</span></div>
+      <div class="stat"><b>2</b><span>goblin groups</span></div>
+      <div class="stat"><b>3</b><span>arena map sizes</span></div>
+    </div>
+  </div>
+
+  <h3>Where do you want to start?</h3>
+  <div class="paths">
+    <a class="path" href="#install">
+      <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></span>
+      <b>Put it on my server</b><span>5 short steps. About 10 minutes.</span><em>Install &rarr;</em></a>
+    <a class="path" href="#players">
+      <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></span>
+      <b>What do players see?</b><span>Name plates, boss bars, loot, the arena.</span><em>How it plays &rarr;</em></a>
+    <a class="path" href="#howto">
+      <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+      <b>Change something</b><span>Spawn spots, health, loot, the boss times ... in game.</span><em>How to &rarr;</em></a>
+    <a class="path" href="#arena">
+      <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+      <b>The arena portal</b><span>A gate to our own arena map. You can test it alone.</span><em>Arena &rarr;</em></a>
+  </div>
+
+  <h3>What is in the free pack</h3>
+  <div class="cards">
+    <div class="card"><h4>The goblins <span class="free">free</span></h4><p>Goblin, Hooded Goblin, Goblin Archer, Goblin Warrior, Goblin Shaman and the
+      Greedy Goblin (a mini boss that leads the Goblin Warband). Each with its own attacks. <a href="#monsters">See them</a>.</p></div>
+    <div class="card"><h4>The Troll Lord <span class="free">free</span></h4><p>A level 65 world boss with 80,000 health, 17 attacks in three phases and a
+      warband he calls in. It can come back by itself on a timetable. <a href="#troll">See him</a>.</p></div>
+    <div class="card"><h4>The admin menu</h4><p>Type <code>/spawnmenu</code>: change any monster, make spawn spots, loot tables, groups, the
+      world boss times, the name plates. <a href="#menu">Take the tour</a>.</p></div>
+    <div class="card"><h4>The arena</h4><p>Open a portal anywhere, step in, fight a boss on our own colosseum in the sky, come back out.
+      Build your own arena maps from pieces. <a href="#arena">How it works</a>.</p></div>
+  </div>
+  <p class="count">Tip: words with a <span class="term" data-t="Resource">dotted line</span> explain themselves when you point at them (or tap them). Every word is also in <a href="#glossary">Words explained</a>.</p>
+</section>
+
+<!-- ============================================================ INSTALL -->
+<section id="install">
+  <h2>Install, step by step</h2>
+  <p class="lead">Follow the steps in order. Tick each one when it's done; your progress is kept in this browser. You need your server files and a text editor (Notepad works).</p>
+  <div class="progress" id="installBar"><div></div></div>
+  <div class="toolbar"><span class="count" id="installCount"></span><button class="btn" id="installReset" type="button">Reset checklist</button></div>
+
+  <ol class="steps" id="installSteps">
+    <li>
+      <h4>Check you have what it needs <label class="tick"><input type="checkbox"> done</label></h4>
+      <ul>
+        <li>A FiveM server (most are run with <span class="term">txAdmin</span>) with <span class="term">OneSync</span> on. txAdmin turns it on by default.</li>
+        <li>No database is needed: everything you change is saved in the resource's own <code>data</code> folder.</li>
+        <li>Any framework works (ESX, QBCore, Qbox) and so does a server without one.</li>
+      </ul>
+      <details class="help"><summary>How do I know OneSync is on?</summary><div>In txAdmin open <b>Settings &rarr; FXServer</b>: OneSync should say <b>On</b> (or "Infinity"). On a hosting panel it is usually a switch called OneSync. If you are not sure, it is almost always on already.</div></details>
+    </li>
+    <li>
+      <h4>Copy the folders into your server <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>Download the pack from our Tebex store, unzip it, and copy everything into your server's <code>resources</code> folder:</p>
+      <div class="folders"><ul>
+        <li><span class="f">resources</span><small>your server's resources folder</small>
+          <ul><li><span class="f">[rkl]</span><small>any name in [brackets] is just a group folder</small>
+            <ul>
+              <li><span class="f">rklspawnmonster</span><small>the system: menu, fights, arena (needed)</small></li>
+              <li><span class="f">[peds]</span><small>the goblin and Troll Lord models that come in the download (needed)</small></li>
+            </ul></li></ul></li>
+      </ul></div>
+      <details class="help"><summary>Where is my resources folder?</summary><div>In txAdmin, it's inside your server data folder (the one with <code>server.cfg</code>). On a hosting panel, open the file manager; it's usually <code>/resources</code> next to <code>server.cfg</code>.</div></details>
+      <details class="help"><summary>I already have an older version</summary><div>Replace the files, but <b>keep the <code>data</code> folder</b> inside rklspawnmonster: your spawn spots, edits and records live there. The pack never overwrites it.</div></details>
+    </li>
+    <li>
+      <h4>Add the start lines to server.cfg <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>Open <span class="term">server.cfg</span> (in txAdmin: <b>CFG Editor</b>) and add these lines near the other <span class="term">ensure</span> lines:</p>
+<pre><code>ensure [peds]
+ensure rklspawnmonster
+add_ace group.admin rklspawnmonster.admin allow</code></pre>
+      <details class="help"><summary>What does the add_ace line do?</summary><div>It lets everyone in your admin group open the admin menu (<code>/spawnmenu</code>) and use the admin commands. Without it, the admin groups of your framework are used (ESX <code>admin</code>, <code>superadmin</code>, <code>owner</code>; QBCore / Qbox admin permissions).</div></details>
+      <details class="help"><summary>Does the order matter?</summary><div>No. rklspawnmonster waits for the models by itself; a monster whose model is not loaded yet simply waits.</div></details>
+    </li>
+    <li>
+      <h4>Restart the whole server <label class="tick"><input type="checkbox"> done</label></h4>
+      <p>Do a <b>full server restart</b> (txAdmin: <b>Restart Server</b>), not just "ensure" or "restart resource". Players rejoin after it.</p>
+      <div class="note warn"><b>Every update too:</b> after any update of this pack, restart the whole server and let players rejoin. Restarting only the resource while players are online can leave them without the new models.</div>
+    </li>
+    <li>
+      <h4>Try it in game <label class="tick"><input type="checkbox"> done</label></h4>
+      <ol>
+        <li>Join your server and type <code>/spawnmenu</code> in chat. The menu opens on <b>Monsters &rarr; Roster</b>.</li>
+        <li>On the <b>Goblin</b> card press <b>Spawn</b>. A goblin appears next to you and attacks.</li>
+        <li>Press <b>Aim</b> instead to drop it where you are looking.</li>
+        <li>Close the menu with <kbd>ESC</kbd>. Done! Next: <a href="#how-spot">make a spawn spot</a> so goblins live there by themselves.</li>
+      </ol>
+      <figure class="shot" data-shot="roster"></figure>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ PLAYERS -->
+<section id="players">
+  <h2>How it plays</h2>
+  <p class="lead">What your players see and do. Nothing to set up: it all works as soon as monsters are in the world.</p>
+  <div class="cards">
+    <div class="card"><h4>Name plates</h4><p>Over each monster: its name, level, a health bar (and armour), what it is casting and the effects on it.
+      Mini bosses get a bigger framed plate.</p></div>
+    <div class="card"><h4>Attacks you can see coming</h4><p>Big attacks draw a shape on the ground first (a circle, a cone, a line). Step out of it before it fills
+      up. What hits you is exactly the shape you saw.</p></div>
+    <div class="card"><h4>Boss bar</h4><p>A boss shows a bar at the top of the screen with its phases, its cast and its helpers. A world boss also
+      gets an announcement for the whole server.</p></div>
+    <div class="card"><h4>Loot and records</h4><p>After a boss fight a window shows what you got and a board shows who did the most. Best times
+      are kept: players see them with <code>/spawnmenu</code> (Records).</p></div>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/hud_plates.webp" alt="Name plates over goblins with health bars and a cast" loading="lazy"><figcaption>Name plates: level, health, armour, the cast and effects.</figcaption></figure>
+    <figure><img src="img/hud_boss_bar.webp" alt="The boss bar of the Greedy Goblin" loading="lazy"><figcaption>The bar of a mini boss with its cast.</figcaption></figure>
+    <figure><img src="img/hud_troll_bar.webp" alt="The world boss bar of the Troll Lord" loading="lazy"><figcaption>The world boss bar.</figcaption></figure>
+    <figure><img src="img/hud_board.webp" alt="The damage board after a fight" loading="lazy"><figcaption>Who did the most damage.</figcaption></figure>
+    <figure><img src="img/hud_loot.webp" alt="The loot window of the Troll Lord" loading="lazy"><figcaption>The loot window after a boss.</figcaption></figure>
+    <figure><img src="img/hud_toasts.webp" alt="Messages at the side of the screen" loading="lazy"><figcaption>Short messages: a boss wakes up, a warband is called.</figcaption></figure>
+  </div>
+  <figure class="pic"><img src="img/hud_troll_defeated.webp" alt="The Troll Lord defeated banner" loading="lazy"><figcaption>The banner when the Troll Lord falls.</figcaption></figure>
+  <h3>The arena, for players</h3>
+  <p>When an admin opens an arena portal, walk up to the gate and press <kbd>E</kbd>. You stand in our colosseum in the sky with the other
+    fighters; the boss comes after a 10-second countdown. In the arena you are <b>knocked out</b> instead of killed; when the round ends (win or lose)
+    everyone comes back out of the portal. Type <code>/arenaleave</code> to leave early and <code>/arenastats</code> for the best times.</p>
+</section>
+
+<!-- ============================================================ MONSTERS -->
+<section id="monsters">
+  <h2>The goblins</h2>
+  <p class="lead">Six goblins, from the camp rabble to the Greedy Goblin who leads the warband. Click one to see its attacks.
+    These are the starting values: you can change every one of them in game (<a href="#how-stats">how</a>).</p>
+  <div class="chips" id="tierChips"><button type="button" class="chip on" data-t="all">All</button><button type="button" class="chip" data-t="beast">Normal</button>
+    <button type="button" class="chip" data-t="elite">Elite</button><button type="button" class="chip" data-t="miniboss">Mini boss</button></div>
+  <div class="mgrid" id="monsterGrid"></div>
+  <h3>Groups</h3>
+  <p>A <span class="term">group</span> spawns several monsters together, often with a leader. Make a spawn spot for a group and the whole group lives there.</p>
+  <div class="tbl-wrap"><table class="tbl" id="groupTbl"><thead><tr><th>Group</th><th>Leader</th><th>What it is</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============================================================ TROLL -->
+<section id="troll">
+  <h2>The Troll Lord</h2>
+  <figure class="pic"><img src="img/trolllord_splash.webp" alt="The Troll Lord" loading="lazy"></figure>
+  <p class="lead">The <b>Warden of the Deep Stone</b>: a level 65 <span class="term">world boss</span> with 80,000 health. He fights in three
+    <span class="term">phases</span>; the lower his health, the harder he hits, and he calls his warband of Troll Raiders to help.</p>
+  <div class="cards">
+    <div class="card"><h4>Fight him now</h4><p>Type <code>/spawnboss trolllord here</code>, or open <b>/spawnmenu &rarr; Bosses</b> and press <b>Test spawn here</b>.</p></div>
+    <div class="card"><h4>Let him come by himself</h4><p>Give him a spawn point and turn the world boss timetable on. He appears, the server is told, and he leaves
+      again if nobody beats him in time. <a href="#how-schedule">How</a>.</p></div>
+    <div class="card"><h4>Make him yours</h4><p>Health, level, damage, his attacks and his loot are all in <b>Bosses &rarr; edit</b>. Your changes are saved; the
+      original values stay in the files.</p></div>
+  </div>
+  <h3>His attacks</h3>
+  <div id="trollAbilities"></div>
+  <figure class="shot" data-shot="bosses"></figure>
+</section>
+
+<!-- ============================================================ MENU -->
+<section id="menu">
+  <h2>The admin menu</h2>
+  <p class="lead">Type <code>/spawnmenu</code>. Everything is here: the left side picks a part, the tabs at the top pick a page. Click the numbers on the
+    pictures (or <b>Start the tour</b>) to learn each part. Changes are saved on the server and work at once.</p>
+  <div class="tabs" data-group="menu">
+    <button type="button" class="on" data-tab="roster">Roster</button><button type="button" data-tab="spots">Spots</button>
+    <button type="button" data-tab="more">Groups &amp; loot</button><button type="button" data-tab="bosses">World boss</button><button type="button" data-tab="plates">Name plates</button>
+  </div>
+  <div class="tabpane on" data-group="menu" data-tab="roster">
+    <p><b>Monsters &rarr; Roster</b>: every monster as a card. Spawn one to test it, open the editor with the pencil, add a new one with <b>+ New</b>.</p>
+    <figure class="shot" data-shot="roster"></figure>
+  </div>
+  <div class="tabpane" data-group="menu" data-tab="spots">
+    <p><b>Monsters &rarr; Spots</b>: places where monsters live by themselves and come back after they die. Five steps from top to bottom.</p>
+    <figure class="shot" data-shot="spots"></figure>
+  </div>
+  <div class="tabpane" data-group="menu" data-tab="more">
+    <p><b>Groups</b> lists the groups (who leads, who follows); <b>Loot</b> lists the loot tables (what drops, how often, how many).
+      <b>Live &rarr; Active mobs</b> shows every monster alive right now, with buttons to remove or kill it.</p>
+    <figure class="pic"><img src="img/groups.webp" alt="The Groups tab" loading="lazy"><figcaption>Monsters &rarr; Groups</figcaption></figure>
+    <figure class="pic"><img src="img/loot.webp" alt="The Loot tab" loading="lazy"><figcaption>Monsters &rarr; Loot</figcaption></figure>
+    <figure class="pic"><img src="img/active.webp" alt="The Active mobs tab" loading="lazy"><figcaption>Live &rarr; Active mobs</figcaption></figure>
+  </div>
+  <div class="tabpane" data-group="menu" data-tab="bosses">
+    <p><b>World Boss &rarr; Schedule</b>: when the Troll Lord comes back by himself. <b>Spawn points</b> = where he may appear (stand there and press
+      <b>Use my position</b>), <b>Spawn now</b> = call him at once.</p>
+    <figure class="shot" data-shot="schedule"></figure>
+    <figure class="pic"><img src="img/spawnnow.webp" alt="World Boss, Spawn now" loading="lazy"><figcaption>World Boss &rarr; Spawn now</figcaption></figure>
+  </div>
+  <div class="tabpane" data-group="menu" data-tab="plates">
+    <p><b>Settings &rarr; Nameplates</b>: what the plates over monsters show for everyone (name, level, health numbers, a background ...). Players can
+      change their own view in <b>/spawnmenu &rarr; Display</b> if you allow it.</p>
+    <figure class="pic"><img src="img/plates_settings.webp" alt="The Nameplates settings with a preview" loading="lazy"><figcaption>Settings &rarr; Nameplates, with a live preview.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================================================ ARENA -->
+<section id="arena">
+  <h2>Arena portal &amp; maps</h2>
+  <p class="lead">Open a portal anywhere in the world. Players walk in, fight a boss on <b>our own arena map</b> floating high above the sea, and
+    walk back out when the round is over. Each arena has its own <span class="term">routing bucket</span>: the people and monsters of one
+    arena only see each other. <b>You can test it alone.</b></p>
+  <div class="gallery">
+    <figure><img src="img/arena_portal.webp" alt="The arena portal: a carved stone ring with an ember vortex and two braziers" loading="lazy"><figcaption>The portal: press E at the gate.</figcaption></figure>
+    <figure><img src="img/arena_inside.webp" alt="Inside the colosseum" loading="lazy"><figcaption>Inside the Colosseum (medium size).</figcaption></figure>
+    <figure><img src="img/arena_overview.webp" alt="The colosseum seen from above" loading="lazy"><figcaption>From above: floor, walls, stands, braziers.</figcaption></figure>
+  </div>
+
+  <h3>Test it alone, step by step</h3>
+  <p class="count">Click a step when you've done it.</p>
+  <ol class="solo" id="soloSteps">
+    <li><b>Open the arena tab.</b> Type <code>/spawnmenu</code>, go to <b>Live &rarr; Arena</b>.</li>
+    <li><b>Pick a boss and a map.</b> Top list: the boss (the Greedy Goblin is a good first try). Second list: the map (<b>Colosseum</b>).</li>
+    <li><b>Open the portal.</b> Press <b>Open arena portal here</b>. The gate appears 5 m in front of you.</li>
+    <li><b>Walk in.</b> Go to the gate and press <kbd>E</kbd>. The screen fades and you stand at the gate inside the colosseum.</li>
+    <li><b>Start the round.</b> Open the menu again (<b>Live &rarr; Arena</b>) and press <b>Start</b> on the arena's row. After 10 seconds the boss appears in the middle.</li>
+    <li><b>Fight.</b> Win or lose, about 6 seconds after the results you are back outside the portal. Knocked out, <code>/arenaleave</code> or <b>Stop</b> also bring you back.</li>
+    <li><b>Next round.</b> The portal closes about 30 seconds after the round. Open a new one for the next round.</li>
+  </ol>
+  <figure class="shot" data-shot="arena_tab"></figure>
+
+  <h3>Make your own arena map</h3>
+  <p>Arena maps are built from pieces, like building blocks. <b>Live &rarr; Arena &rarr; Arena maps &rarr; Edit</b> (or <b>New map</b>) opens a plan seen from above.</p>
+  <figure class="shot" data-shot="arena_editor"></figure>
+  <div class="ringdemo">
+    <svg id="ringSvg" viewBox="-60 -60 120 120" aria-label="Arena size preview"></svg>
+    <div>
+      <h4>Pick a size</h4>
+      <div class="sizes" id="ringSizes"></div>
+      <p id="ringText" class="count"></p>
+      <p class="count">Each slot of the ring takes one wall piece: <b>arches</b>, <b>plain</b> stone, a crimson <b>banner</b> or a <b>gate</b> with doors and two torches.
+        Stands for the crowd sit behind every slot.</p>
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><img src="img/arena_walls.webp" alt="The four wall pieces" loading="lazy"><figcaption>The wall pieces: gate, banner, plain, arches.</figcaption></figure>
+    <figure><img src="img/arena_props.webp" alt="The six props" loading="lazy"><figcaption>The props: brazier (with fire and light), broken pillar, stele with a gold sword, weapon rack, rocks, spiked barricade.</figcaption></figure>
+    <figure><img src="img/arena_editor_slot.webp" alt="The arena editor with a wall slot picked" loading="lazy"><figcaption>A wall slot picked: choose its piece, or use it on every slot.</figcaption></figure>
+  </div>
+  <div class="note"><b>Preview in world</b> puts you on the map alone (in your own routing bucket). Every change you make in the plan shows there at once, so you can walk
+    around and check it. <b>Leave preview</b> (also on the Arena tab) brings you back. <b>Save</b> keeps the map; then pick it in the map list when you open a portal.</div>
+</section>
+
+<!-- ============================================================ LOOK -->
+<section id="look">
+  <h2>Add a monster (with Look)</h2>
+  <p class="lead">You can make a new monster from any <span class="term">ped</span> model on your server, and see it before you save it.</p>
+  <ol>
+    <li><b>/spawnmenu &rarr; Monsters &rarr; Roster &rarr; + New</b>. Pick a monster to <b>start from</b> (everything is filled in for you), then change only what you want.</li>
+    <li>Open the <b>Model</b> part and type the model name. Press <b>Check</b>: it says if the model is in the game files.</li>
+    <li>Press <b>Look</b>. The model stands in front of you and the menu steps aside. Flip each part's <b>style</b> and <b>skin</b> with the arrows, try the
+      <b>colourways</b>, <b>Random</b>, <b>Reset</b> or <b>Turn</b> it.</li>
+    <li>Press <b>Use this look</b>: the outfit goes into the monster. Then <b>Save + test spawn</b> to fight it.</li>
+  </ol>
+  <div class="gallery">
+    <figure><img src="img/look_panel.webp" alt="The Look panel: style and skin per part, colourways, Random, Reset, Turn" loading="lazy"><figcaption>The Look panel (the model stands to its left).</figcaption></figure>
+    <figure><img src="img/new_monster.webp" alt="The New monster form" loading="lazy"><figcaption>The New monster form: Basics, Model, Outfit, Abilities, Phases, Loot.</figcaption></figure>
+  </div>
+  <p class="count">A model from another resource works too: that resource must be started. The monster waits while it is stopped.</p>
+</section>
+
+<!-- ============================================================ HOW TO -->
+<section id="howto">
+  <h2>How to ... (no coding)</h2>
+  <p class="lead">Short recipes for the things owners do most. <span class="where game">In game</span> = in the admin menu, <span class="where file">Edit a file</span> = change one line in a settings file, <span class="where console">Type a command</span> = chat or the server console.</p>
+  <div class="opts">
+    <input type="search" id="recipeSearch" placeholder="What do you want to do? e.g. spot, health, arena, boss ..." aria-label="Search the how-tos">
+    <div class="chips" id="recipeWhere"><button type="button" class="chip on" data-w="all">All</button><button type="button" class="chip" data-w="game">In game</button><button type="button" class="chip" data-w="file">Edit a file</button><button type="button" class="chip" data-w="console">Type a command</button></div>
+  </div>
+  <div id="recipes"></div>
+</section>
+
+<!-- ============================================================ COMMANDS -->
+<section id="commands">
+  <h2>Commands</h2>
+  <p class="lead">Type them in chat (with the <code>/</code>) or in the server console (without it).</p>
+  <div class="toolbar"><input type="search" id="cmdSearch" placeholder="Filter commands" aria-label="Filter commands"></div>
+  <div class="tbl-wrap"><table class="tbl" id="cmdTbl"><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============================================================ CONFIG -->
+<section id="config">
+  <h2>Settings files</h2>
+  <p class="lead">Almost everything is changed <b>in game</b>, and those changes are saved in the <code>data</code> folder. The settings files are the starting
+    values and a few switches you set once. Open them with Notepad; change only the value after the <code>=</code>, and restart the whole server after.</p>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>File (inside rklspawnmonster)</th><th>What is in it</th></tr></thead><tbody>
+    <tr><td><code>config.lua</code></td><td>The main switches: admin groups, commands, the arena and the arena map.</td></tr>
+    <tr><td><code>config_roster.lua</code></td><td>The goblins' starting values (you normally change them in game instead).</td></tr>
+    <tr><td><code>config_groups.lua</code></td><td>The goblin groups.</td></tr>
+    <tr><td><code>config_spots.lua</code></td><td>Spawn spots that come with the pack (yours are made in game).</td></tr>
+    <tr><td><code>config_bosses.lua</code></td><td>The Troll Lord's starting values.</td></tr>
+    <tr><td><code>config_world.lua</code></td><td>The world boss timetable's starting values.</td></tr>
+    <tr><td><code>data/</code> (folder)</td><td>Everything you changed in game. <b>Keep it when you update.</b></td></tr>
+  </tbody></table></div>
+  <h3>Useful switches</h3>
+  <div class="toolbar"><input type="search" id="cfgSearch" placeholder="Filter settings" aria-label="Filter settings"></div>
+  <div class="tbl-wrap"><table class="tbl" id="cfgTbl"><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section id="faq">
+  <h2>Problems &amp; fixes</h2>
+  <div id="faqList"></div>
+</section>
+
+<!-- ============================================================ GLOSSARY -->
+<section id="glossary">
+  <h2>Words explained</h2>
+  <div class="toolbar"><input type="search" id="glossSearch" placeholder="Find a word" aria-label="Find a word"></div>
+  <dl class="gloss" id="glossList"></dl>
+  <p class="count" style="margin-top:28px">RKL Spawn Monster &middot; made by RKL Gaming. This guide covers the free pack (the goblins and the Troll Lord). The pack itself is downloaded from our Tebex store.</p>
+</section>
+
+</main>
+</div>
+
+<dialog class="mdlg" id="monDlg"><div id="monBody"></div></dialog>
+
+<script src="assets/roster.js?v=1"></script>
+<script src="assets/visual.js?v=1"></script>
+<script src="assets/guide.js?v=1"></script>
+</body>
+</html>

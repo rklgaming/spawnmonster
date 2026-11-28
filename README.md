@@ -1,0 +1,52 @@
+# RKL Spawn Monster (free pack)
+
+MMO-style monsters for your FiveM server: levels, health bars, attacks you can see coming, groups with a leader, a world boss with
+phases, and an arena portal to our own arena map. You place, change and test everything from one in-game menu, **without coding**.
+
+This free pack comes with **the goblins** and **the Troll Lord** world boss.
+
+**[Open the interactive guide](https://rklgaming.github.io/spawnmonster/)**: install checklist, the monsters, a clickable tour of the
+menu, the arena, how-tos in plain words and fixes.
+
+![The Troll Lord](docs/img/trolllord_splash.webp)
+
+## What you get
+
+| | |
+|---|---|
+| **6 goblins** | Goblin (Lv 5), Hooded Goblin (Lv 7), Goblin Archer (Lv 16), Goblin Warrior (Lv 19), Goblin Shaman (Lv 20) and the Greedy Goblin (Lv 23, a mini boss who leads the Goblin Warband). Each with its own attacks. |
+| **The Troll Lord** | A level 65 world boss: 80,000 health, 17 attacks in three phases, a warband he calls in. He can come back by himself on a timetable. |
+| **The admin menu** | `/spawnmenu`: change any monster, spawn spots, groups, loot tables, the world boss times, the name plates. Saved on the server, works at once. |
+| **The arena portal** | Open a portal anywhere; players walk in and fight a boss on our colosseum in the sky (its own routing bucket), then walk back out. Works with one player. |
+| **Arena maps** | Build your own arena maps from pieces: 3 sizes, 4 wall pieces, 6 props, a live preview in the world. |
+| **Look** | Make a new monster from any ped model and see it, with its parts, skins and colourways, before you save it. |
+
+![The admin menu](docs/img/roster.webp)
+
+## Install (short version)
+
+1. Download the pack from our **Tebex** store and copy `rklspawnmonster` and the `[peds]` folder into your server's `resources`.
+2. Add to `server.cfg`:
+   ```
+   ensure [peds]
+   ensure rklspawnmonster
+   add_ace group.admin rklspawnmonster.admin allow
+   ```
+3. Restart the **whole server**. In game type `/spawnmenu` and press **Spawn** on a goblin.
+
+Needs a FiveM server with OneSync on (txAdmin's default). No database. Works with ESX, QBCore, Qbox or no framework.
+After every update: restart the whole server (not just the resource) and keep the `data` folder: your changes live there.
+
+The full step-by-step, with pictures: **[the guide](https://rklgaming.github.io/spawnmonster/#install)**.
+
+## Pictures
+
+| | |
+|---|---|
+| ![Arena portal](docs/img/arena_portal.webp) | ![Inside the colosseum](docs/img/arena_inside.webp) |
+| The arena portal | Inside the colosseum |
+| ![Arena map editor](docs/img/arena_editor.webp) | ![Look panel](docs/img/look_panel.webp) |
+| The arena map editor | The Look panel |
+
+---
+RKL Spawn Monster is made by RKL Gaming. This repository holds the guide only; the pack is downloaded from our Tebex store.
