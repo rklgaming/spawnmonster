@@ -544,3 +544,7 @@ details.help > div { padding: 0 14px 10px; font-size: .9rem; }
 .fx div { display: flex; gap: 8px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .86rem; }
 .fx .gi { width: 20px; height: 20px; margin-top: 1px; }
 .chips .chip .gi { width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }
+
+/* spell pictures (the game's own art, 4.23.1) */
+.spic { flex: none; width: 64px; height: 64px; border-radius: 12px; display: block; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.spic.big { width: 96px; height: 96px; border-radius: 16px; }

@@ -284,7 +284,7 @@
     const facts = [['Element', SP.schools[s.school] || s.school], ['Shape', SP.groups[s.group] || s.group], ['Damage', dmg(s.dmg) + (s.band ? ' (' + s.band + ')' : '')],
       ['Reach', range(s)], ['Cooldown', secs(s.cd)], ['Warning time', secs(s.warn)], ['Effect', s.status ? (STATUS[s.status] || s.status) + ' ' + secs(s.statusMs) : '-'],
       ['Bodies', bodies], ['Roles', s.roles.map((r) => SP.roles[r] || r).join(', ') || '-']];
-    $('#spellBody').innerHTML = '<div class="dlg-head"><span class="crest" style="--c:' + elCol(schoolEl(s.school)) + ';padding:9px">' + (IC.kind[s.kind] || IC.kind.self) + '</span><div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(s.name) + '</b><div class="count">' + esc(s.tl || '') + '</div></div>' +
+    $('#spellBody').innerHTML = '<div class="dlg-head"><img class="spic big" src="img/spells/' + esc(s.key) + '.webp" alt="" width="96" height="96"><div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(s.name) + '</b><div class="count">' + esc(s.tl || '') + '</div></div>' +
       '<button type="button" class="iconbtn" id="spellClose" aria-label="Close" style="margin-left:auto">&times;</button></div><div class="dlg-body"><p>' + esc(s.desc || '') + '</p>' +
       '<div class="tbl-wrap"><table class="tbl"><tbody>' + facts.map((f) => '<tr><td style="width:9rem"><b>' + esc(f[0]) + '</b></td><td>' + esc(f[1]) + '</td></tr>').join('') + '</tbody></table></div>' +
       (s.needs.length ? '<p class="count">' + s.needs.map((n) => esc(NEEDS[n] || n)).join(' ') + '</p>' : '') +
@@ -308,8 +308,9 @@
         (!roleSel.value || s.roles.includes(roleSel.value)) && (!bodySel.value || s.noClip || s.bodies.includes(bodySel.value)) &&
         (!t || (s.name + ' ' + (s.desc || '') + ' ' + (SP.groups[s.group] || '') + ' ' + (s.status || '')).toLowerCase().includes(t)));
       $('#spellCount').textContent = list.length + ' of ' + SP.spells.length + ' spells';
-      grid.innerHTML = list.map((s) => '<button type="button" class="mcard" data-k="' + esc(s.key) + '"><div class="mh"><b><span class="sp-ic">' + kindIc(s.kind, schoolEl(s.school)) + '</span>' + esc(s.name) + '</b>' + elChip(schoolEl(s.school), SP.schools[s.school] || s.school) + '</div>' +
-        '<div class="tt">' + esc(s.desc || '') + '</div><div class="meta"><span class="tag">' + esc(SP.groups[s.group] || s.group) + '</span><span class="tag">' + esc(range(s)) + '</span>' +
+      grid.innerHTML = list.map((s) => '<button type="button" class="mcard" data-k="' + esc(s.key) + '"><div class="mrow"><img class="spic" src="img/spells/' + esc(s.key) + '.webp" alt="" loading="lazy" width="64" height="64">' +
+        '<div><div class="mh"><b>' + esc(s.name) + '</b>' + elChip(schoolEl(s.school), SP.schools[s.school] || s.school) + '</div>' +
+        '<div class="tt">' + esc(s.desc || '') + '</div></div></div><div class="meta"><span class="tag">' + kindIc(s.kind, schoolEl(s.school)) + ' ' + esc(SP.groups[s.group] || s.group) + '</span><span class="tag">' + esc(range(s)) + '</span>' +
         '<span class="tag">every ' + esc(secs(s.cd)) + '</span>' + (s.status ? '<span class="tierchip miniboss">' + gi(IC.glyph[s.status]) + ' ' + esc(STATUS[s.status] || s.status) + '</span>' : '') + '</div></button>').join('') ||
         '<p class="count">No spell matches. Clear a filter.</p>';
     };
