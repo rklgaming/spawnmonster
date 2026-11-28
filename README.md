@@ -19,7 +19,10 @@ menu, the arena, how-tos in plain words and fixes.
 | **The admin menu** | `/spawnmenu`: change any monster, spawn spots, groups, loot tables, the world boss times, the name plates. Saved on the server, works at once. |
 | **The arena portal** | Open a portal anywhere; players walk in and fight a boss on our colosseum in the sky (its own routing bucket), then walk back out. Works with one player. |
 | **Arena maps** | Build your own arena maps from pieces: 3 sizes, 4 wall pieces, 6 props, a live preview in the world. |
-| **Look** | Make a new monster from any ped model and see it, with its parts, skins and colourways, before you save it. |
+| **Make your own monsters** | Any ped (GTA, ours, or your own ped pack) in 8 guided steps: model, role, strength, behaviour, attacks, weapon, look, review. [Step-by-step guide](https://rklgaming.github.io/spawnmonster/#make). |
+| **91 ready spells** | Fire, ice, lightning, earth, nature, poison, water, wind, shadow, holy, arcane and physical attacks to give any monster. [See them all](https://rklgaming.github.io/spawnmonster/#spells). |
+| **Make your own bosses** | Phases, waves of helpers, any spell of the library, its own loot, and the world boss timetable. [How](https://rklgaming.github.io/spawnmonster/#newboss). |
+| **Look** | See a model with its parts, skins and colourways before you save it. |
 
 ![The admin menu](docs/img/roster.webp)
 

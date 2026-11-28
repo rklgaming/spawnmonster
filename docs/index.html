@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=1">
+<link rel="stylesheet" href="assets/guide.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26l4-14 6 6 6-6 4 14z' fill='%23d8b25a'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -41,13 +41,17 @@
   <div class="grp">Server owners</div>
   <a href="#menu"><span class="num">6</span>The admin menu</a>
   <a href="#arena"><span class="num">7</span>Arena portal &amp; maps</a>
-  <a href="#look"><span class="num">8</span>Add a monster (Look)</a>
-  <a href="#howto"><span class="num">9</span>How to ... (no coding)</a>
-  <a href="#commands"><span class="num">10</span>Commands</a>
-  <a href="#config"><span class="num">11</span>Settings files</a>
+  <div class="grp">Make your own</div>
+  <a href="#make"><span class="num">8</span>Make your own monster</a>
+  <a href="#spells"><span class="num">9</span>Spell library (91)</a>
+  <a href="#newboss"><span class="num">10</span>Make your own boss</a>
+  <div class="grp">Reference</div>
+  <a href="#howto"><span class="num">11</span>How to ... (no coding)</a>
+  <a href="#commands"><span class="num">12</span>Commands</a>
+  <a href="#config"><span class="num">13</span>Settings files</a>
   <div class="grp">Help</div>
-  <a href="#faq"><span class="num">12</span>Problems &amp; fixes</a>
-  <a href="#glossary"><span class="num">13</span>Words explained</a>
+  <a href="#faq"><span class="num">14</span>Problems &amp; fixes</a>
+  <a href="#glossary"><span class="num">15</span>Words explained</a>
 </nav>
 
 <main>
@@ -78,6 +82,9 @@
     <a class="path" href="#howto">
       <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
       <b>Change something</b><span>Spawn spots, health, loot, the boss times ... in game.</span><em>How to &rarr;</em></a>
+    <a class="path" href="#make">
+      <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+      <b>Make my own monster</b><span>Any ped, 8 guided steps, 91 ready spells.</span><em>Make one &rarr;</em></a>
     <a class="path" href="#arena">
       <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
       <b>The arena portal</b><span>A gate to our own arena map. You can test it alone.</span><em>Arena &rarr;</em></a>
@@ -299,22 +306,143 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
     around and check it. <b>Leave preview</b> (also on the Arena tab) brings you back. <b>Save</b> keeps the map; then pick it in the map list when you open a portal.</div>
 </section>
 
-<!-- ============================================================ LOOK -->
-<section id="look">
-  <h2>Add a monster (with Look)</h2>
-  <p class="lead">You can make a new monster from any <span class="term">ped</span> model on your server, and see it before you save it.</p>
-  <ol>
-    <li><b>/spawnmenu &rarr; Monsters &rarr; Roster &rarr; + New</b>. Pick a monster to <b>start from</b> (everything is filled in for you), then change only what you want.</li>
-    <li>Open the <b>Model</b> part and type the model name. Press <b>Check</b>: it says if the model is in the game files.</li>
-    <li>Press <b>Look</b>. The model stands in front of you and the menu steps aside. Flip each part's <b>style</b> and <b>skin</b> with the arrows, try the
-      <b>colourways</b>, <b>Random</b>, <b>Reset</b> or <b>Turn</b> it.</li>
-    <li>Press <b>Use this look</b>: the outfit goes into the monster. Then <b>Save + test spawn</b> to fight it.</li>
+<!-- ============================================================ MAKE YOUR OWN MONSTER -->
+<section id="make">
+  <h2>Make your own monster</h2>
+  <p class="lead">Any <span class="term">ped</span> can become a monster: a GTA ped, one of ours, or a model from your own ped pack. The <b>guided editor</b>
+    walks you through 8 short steps and checks everything for you; nothing to code. Here is the whole road, from the model to a monster living in the world.</p>
+
+  <h3>1. Which models work</h3>
+  <div class="cards">
+    <div class="card"><h4>People</h4><p>Any person model (GTA peds like <code>g_m_y_lost_01</code>, or your own human-shaped peds). They have hands: they can hold
+      weapons and use the most attack animations.</p></div>
+    <div class="card"><h4>Four-legged</h4><p>Cougars, wolves and dogs, deer ... They bite, claw and pounce with their own animations. No weapons.</p></div>
+    <div class="card"><h4>Our monsters</h4><p>The goblins and the Troll Lord, with their own models and attacks.</p></div>
+    <div class="card"><h4>Your own ped pack</h4><p>Peds from another resource on your server show up under <b>Addon peds</b> with the resource's name. See
+      <a href="#how-ownped">Use a ped from my own pack</a>.</p></div>
+  </div>
+  <p class="count">Birds and fish cannot fight on land: they are listed under "Other" and cannot be picked.</p>
+
+  <h3>2. The guided editor, step by step</h3>
+  <p><b>/spawnmenu &rarr; Monsters &rarr; Roster &rarr; + New</b> (or the pencil on a card to change one). Click a step below to see it.</p>
+  <div class="tabs" data-group="wz" id="wzTabs">
+    <button type="button" class="on" data-tab="model">1 Model</button><button type="button" data-tab="role">2 Role</button><button type="button" data-tab="strength">3 Strength</button>
+    <button type="button" data-tab="behaviour">4 Behaviour</button><button type="button" data-tab="attacks">5 Attacks</button><button type="button" data-tab="weapon">6 Weapon</button>
+    <button type="button" data-tab="look">7 Look, reward</button><button type="button" data-tab="review">8 Review</button>
+  </div>
+  <div class="tabpane on" data-group="wz" data-tab="model">
+    <p><b>Pick the body.</b> Search a model or click one of the list. <b>Show it here</b> puts it in front of you, <b>Check</b> tells you its body type (a person with
+      hands, or an animal), <b>Try an attack animation</b> shows if an animal model moves with our attacks. Big models are measured for you (how far it stops,
+      its name plate height).</p>
+    <figure class="shot" data-shot="wz_model"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="role">
+    <p><b>Pick an element and a role.</b> A role (Brute, Fighter, Archer, Caster, Healer, Tank, Summoner, Hunter ...) fills in the behaviour, the weapon and the first
+      attacks in that element. You can change everything after: your own attacks, names and loot stay when you switch roles.</p>
+    <figure class="pic"><img src="img/wz_role.webp" alt="Step 2, role and element" loading="lazy"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="strength">
+    <p><b>How strong.</b> Pick a difficulty (Weak minion, Normal, Strong, Mini boss) and a level. Health, armour, XP and how hard it hits are worked out for you, with
+      a hint like "about 35 hits from a level-10 player". <b>Change the numbers</b> lets you type your own; they are kept when you change the level.</p>
+    <figure class="pic"><img src="img/wz_strength.webp" alt="Step 3, strength" loading="lazy"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="behaviour">
+    <p><b>How it acts.</b> <b>Aggressive</b> attacks players who come close, <b>Passive</b> only fights back, <b>Defensive</b> fights back and its pack helps. Then: how
+      close a player must come before it notices (notice range), how far it chases before it runs home and heals, how fast it moves, how much it wanders
+      around its spot, and if it keeps its distance (good for archers and casters).</p>
+    <figure class="pic"><img src="img/wz_behaviour.webp" alt="Step 4, behaviour" loading="lazy"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="attacks">
+    <p><b>Its attacks (spells).</b> Each card is one attack: how often it uses it and how far it reaches. <b>+ Add an attack</b> opens the spell library: every attack
+      comes with its own shape, warning circle, damage, cooldown, effects and the animation for this body. A good start: one attack up close and one at range.
+      All 91 spells are listed in the <a href="#spells">Spell library</a>.</p>
+    <figure class="shot" data-shot="wz_attacks"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="weapon">
+    <p><b>A weapon (people only).</b> Pick a weapon and where it is held (right hand, left hand, on the back, on the hip, or as a staff), and a second item if you
+      want. <b>Adjust in game</b> lets you move it with your own eyes until it sits right.</p>
+    <figure class="pic"><img src="img/wz_weapon.webp" alt="Step 6, weapon" loading="lazy"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="look">
+    <p><b>Names, colour, weak spots and loot.</b> The English and Tagalog name and title, the colour of its plate, which elements it is weak to or resists
+      (x1.6 very weak ... x0.25 hard to hurt), its body colour (for our monsters), and the loot table it drops.</p>
+    <figure class="pic"><img src="img/wz_look.webp" alt="Step 7, look and reward" loading="lazy"></figure>
+  </div>
+  <div class="tabpane" data-group="wz" data-tab="review">
+    <p><b>Check and save.</b> A summary of everything, the <b>warnings</b> (they do not block saving; <b>Fix it</b> solves most of them for you) and the
+      <b>problems</b> (they must be fixed). Then <b>Save</b>, <b>Save + Test spawn in front of me</b>, or <b>Save + make a spot here</b>.</p>
+    <figure class="pic"><img src="img/wz_review.webp" alt="Step 8, review" loading="lazy"></figure>
+  </div>
+
+  <h3>3. Test it</h3>
+  <div class="ringdemo" style="grid-template-columns:240px 1fr">
+    <img src="img/wz_test_report.webp" alt="The test report card" loading="lazy" style="width:100%;border-radius:8px">
+    <div><p>After <b>Save + Test spawn</b> a card tells you, live: if it is there, its body type, how many attacks have an animation, the weapon, its behaviour
+      and what it is doing <b>now</b> (waiting, fighting you, casting ...). If something is wrong, the card says why and what to do.</p>
+      <p class="count"><b>Despawn my test spawns</b> removes the monsters you spawned to try.</p></div>
+  </div>
+
+  <h3>4. Parts, skins and colours (Look)</h3>
+  <p>To pick the exact parts and skins of the model (helmet or not, which shirt, which skin colour), open <b>Expert view (all fields)</b> at the top of the
+    editor and press <b>Look</b> next to the model: it stands in front of you, you flip each part's <b>style</b> and <b>skin</b>, try the <b>colourways</b>,
+    and press <b>Use this look</b>.</p>
+  <div class="gallery">
+    <figure><img src="img/look_panel.webp" alt="The Look panel" loading="lazy"><figcaption>The Look panel (the model stands to its left).</figcaption></figure>
+    <figure><img src="img/new_monster.webp" alt="The Expert view with Start from" loading="lazy"><figcaption>Expert view: every field, and <b>Start from</b> to copy a monster.</figcaption></figure>
+  </div>
+
+  <h3>5. Copy one of ours as a start</h3>
+  <p>Want a goblin with other colours, or a stronger Goblin Shaman? Open <b>Expert view</b> on <b>+ New</b> and pick it in <b>Start from</b>: everything is copied
+    (model, attacks, behaviour, loot) under a new name. Change only what you want. This is also how you give a new monster the same attacks as one of ours.</p>
+
+  <h3>6. Put it in the world</h3>
+  <div class="cards">
+    <div class="card"><h4>A spawn spot</h4><p>It lives there and comes back after dying. <b>Save + make a spot here</b> in the Review step, or the Spots tab.
+      <a href="#how-spot">How</a>.</p></div>
+    <div class="card"><h4>A group</h4><p>Make it the leader of a group (Monsters &rarr; Groups), with goblins or others following it. <a href="#how-group">How</a>.</p></div>
+    <div class="card"><h4>An arena boss</h4><p>Give it the Mini boss difficulty: it shows up in the arena's boss list. <a href="#arena">Arena</a>.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ SPELL LIBRARY -->
+<section id="spells">
+  <h2>Spell library</h2>
+  <p class="lead">Every attack you can give a monster with <b>+ Add an attack</b> (the Attacks step). Each one comes ready: its shape, warning, damage, cooldown,
+    effects and the animation for the body. Filter them, click one to see what it does.</p>
+  <div class="opts" style="flex-wrap:wrap">
+    <input type="search" id="spellSearch" placeholder="Search a spell, e.g. fire, heal, stun ..." aria-label="Search spells">
+    <select id="spellShape" aria-label="Shape"></select>
+    <select id="spellRole" aria-label="Role"></select>
+    <select id="spellBodyType" aria-label="Body"><option value="">Any body</option><option value="human">People (with hands)</option><option value="cougar">Four-legged (cougar, wolf)</option>
+      <option value="deer">Deer</option><option value="dog">Dog</option><option value="spider">Spider</option></select>
+  </div>
+  <div class="chips" id="spellSchool"></div>
+  <p class="count" id="spellCount"></p>
+  <div class="mgrid" id="spellGrid"></div>
+  <div class="note"><b>The attacks of our monsters and the Troll Lord</b> are their own (open their cards in <a href="#monsters">The goblins</a> and
+    <a href="#troll">The Troll Lord</a>). To give a new monster or boss the same attacks, start it from one of them with <b>Start from</b>
+    (<a href="#how-copy">how</a>). Bosses can also add any spell of this library with <b>Add from preset</b> in their Abilities tab.</div>
+</section>
+
+<!-- ============================================================ MAKE YOUR OWN BOSS -->
+<section id="newboss">
+  <h2>Make your own boss</h2>
+  <p class="lead">A boss is a monster with a boss bar, phases, helpers it calls in waves, and its own loot. You make one in <b>/spawnmenu &rarr; Bosses</b>.</p>
+  <ol class="solo" id="bossSteps">
+    <li><b>New boss.</b> Press <b>+ New boss</b>. Pick a <b>Template</b> (Melee boss or Caster boss), or <b>Start from</b> the Troll Lord to copy everything he has.</li>
+    <li><b>Basics.</b> Its tier (<b>Boss</b>, or <b>World Boss</b> if it should come by itself on the timetable), level, HP, armour, name, title, element and colour.</li>
+    <li><b>Model.</b> The model, like for a monster (any person, animal, our models or your own ped pack).</li>
+    <li><b>Phases.</b> At which health it enters its next phase (for example 70 % and 35 %). Each attack can wait for a phase, so the fight gets harder.</li>
+    <li><b>Abilities.</b> Its attacks: change one with the pencil (shape, damage, warning time, cooldown, once per fight, the big magic circle on the ground), or
+      <b>Add from preset</b> to take any spell of the <a href="#spells">library</a>.</li>
+    <li><b>Waves.</b> The helpers it calls: when (when the fight starts, when a phase starts, or every so many seconds), which group, and how many helpers at most.</li>
+    <li><b>Rewards.</b> Its loot table and XP.</li>
+    <li><b>Save + test spawn.</b> Fight it next to you. For a world boss, give it spawn points and turn on the timetable (<a href="#how-schedule">how</a>).</li>
   </ol>
   <div class="gallery">
-    <figure><img src="img/look_panel.webp" alt="The Look panel: style and skin per part, colourways, Random, Reset, Turn" loading="lazy"><figcaption>The Look panel (the model stands to its left).</figcaption></figure>
-    <figure><img src="img/new_monster.webp" alt="The New monster form" loading="lazy"><figcaption>The New monster form: Basics, Model, Outfit, Abilities, Phases, Loot.</figcaption></figure>
+    <figure><img src="img/new_boss.webp" alt="The New boss form" loading="lazy"><figcaption>New boss: Start from, Basics, Model, Phases, Abilities, Waves, Rewards, Affinity.</figcaption></figure>
+    <figure><img src="img/boss_ability_form.webp" alt="Changing one boss attack" loading="lazy"><figcaption>One boss attack: shape, damage band, damage, warning time, cooldown, sound, once per fight, the big magic circle.</figcaption></figure>
   </div>
-  <p class="count">A model from another resource works too: that resource must be started. The monster waits while it is stopped.</p>
 </section>
 
 <!-- ============================================================ HOW TO -->
@@ -373,9 +501,11 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
 </div>
 
 <dialog class="mdlg" id="monDlg"><div id="monBody"></div></dialog>
+<dialog class="mdlg" id="spellDlg"><div id="spellBody"></div></dialog>
 
 <script src="assets/roster.js?v=1"></script>
-<script src="assets/visual.js?v=1"></script>
-<script src="assets/guide.js?v=1"></script>
+<script src="assets/spells.js?v=1"></script>
+<script src="assets/visual.js?v=2"></script>
+<script src="assets/guide.js?v=2"></script>
 </body>
 </html>

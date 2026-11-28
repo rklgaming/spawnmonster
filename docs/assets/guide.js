@@ -61,7 +61,10 @@
     ['Can players start the arena rounds themselves?', 'Yes: set <code>Config.Arena.AdminOnlyStart = false</code> in config.lua. A round then starts 20 seconds after the first player joined.'],
     ['Where are my changes saved? Will an update delete them?', 'In the <code>data</code> folder inside rklspawnmonster. Updates never overwrite it; keep it when you copy a new version.'],
     ['How do I undo my edits on a monster?', 'Open its editor and press <b>Revert</b>: it goes back to the values in the files.'],
-    ['Can I use my own ped models?', 'Yes. <b>+ New</b> in the Roster, type the model name, <b>Check</b>, <b>Look</b>, <b>Use this look</b>, save. The resource with the model must be started.'],
+    ['Can I use my own ped models?', 'Yes. Start your ped pack, then <b>Roster &rarr; + New</b>: it shows under <b>Addon peds</b> in the Model step. See <a href="#make">Make your own monster</a> and <a href="#how-ownped">Use a ped from my own pack</a>.'],
+    ['My new monster just stands there', 'Open it and look at the <b>Review</b> step: the warnings say why (no attack up close, it stops too far away, an animation made for another body ...). <b>Fix it</b> solves most of them. The test report after <b>Save + Test spawn</b> also tells you what it is doing now.'],
+    ['Which spells can my monster use?', 'Any of the 91 in the <a href="#spells">Spell library</a>. In the Attacks step only the ones that fit its body are shown; a spell with no animation for a body still works: the monster stands, the warning shows and the hit lands.'],
+    ['Can my monster have the Troll Lord\'s attacks?', 'Make it with <b>Start from</b> the Troll Lord (Bosses &rarr; + New boss) or from a goblin (Roster &rarr; + New &rarr; Expert view): everything is copied, attacks included. See <a href="#how-copy">how</a>.'],
     ['Lots of monsters: is it heavy?', 'Spots far from players cost nothing (wake range), monsters far away sleep, and the fights are counted on the server. It is built and tested for 200 players.'],
   ];
 
@@ -233,6 +236,65 @@
     draw(SIZES[1]);
   }
 
+
+  // ------------------------------------------------------------------ the spell library
+  const SP = window.SPELLS || { spells: [], schools: {}, groups: {}, roles: {}, schoolOrder: [], roleOrder: [] };
+  const BODY = { human: 'People', cougar: 'Four-legged', deer: 'Deer', dog: 'Dog', spider: 'Spider' };
+  const NEEDS = { dash: 'It charges at the player.', aid: 'It helps its allies (monsters of its own spot or group).', hpBelow: 'It is used only when its health is low.',
+    summonKey: 'It calls helpers: pick which monster on its attack card.' };
+  const STATUS = { stun: 'Stuns', root: 'Roots (cannot move)', blind: 'Blinds' };
+  const secs = (ms) => (ms == null ? '-' : (Math.round(ms / 100) / 10) + ' s');
+  const range = (s) => (s.max == null ? '-' : (s.min || 0) + ' - ' + s.max + ' m');
+  const dmg = (d) => (Array.isArray(d) ? d[0] + ' - ' + d[1] : (d == null ? '-' : d));
+  function openSpell(key) {
+    const s = SP.spells.find((x) => x.key === key);
+    if (!s) return;
+    const bodies = s.noClip ? 'Any body (a body with no animation for it stands and casts; the hit still lands)' : s.bodies.map((b) => BODY[b] || b).join(', ');
+    const facts = [['Element', SP.schools[s.school] || s.school], ['Shape', SP.groups[s.group] || s.group], ['Damage', dmg(s.dmg) + (s.band ? ' (' + s.band + ')' : '')],
+      ['Reach', range(s)], ['Cooldown', secs(s.cd)], ['Warning time', secs(s.warn)], ['Effect', s.status ? (STATUS[s.status] || s.status) + ' ' + secs(s.statusMs) : '-'],
+      ['Bodies', bodies], ['Roles', s.roles.map((r) => SP.roles[r] || r).join(', ') || '-']];
+    $('#spellBody').innerHTML = '<div class="dlg-head"><div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(s.name) + '</b><div class="count">' + esc(s.tl || '') + '</div></div>' +
+      '<button type="button" class="iconbtn" id="spellClose" aria-label="Close" style="margin-left:auto">&times;</button></div><div class="dlg-body"><p>' + esc(s.desc || '') + '</p>' +
+      '<div class="tbl-wrap"><table class="tbl"><tbody>' + facts.map((f) => '<tr><td style="width:9rem"><b>' + esc(f[0]) + '</b></td><td>' + esc(f[1]) + '</td></tr>').join('') + '</tbody></table></div>' +
+      (s.needs.length ? '<p class="count">' + s.needs.map((n) => esc(NEEDS[n] || n)).join(' ') + '</p>' : '') +
+      '<p class="count">These are its starting numbers: after you add it you can change how often it is used and its reach on its card; the Expert view has every number.</p></div>';
+    $('#spellClose').addEventListener('click', () => $('#spellDlg').close());
+    const d = $('#spellDlg');
+    if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
+  }
+  function initSpellLib() {
+    const grid = $('#spellGrid');
+    if (!grid) return;
+    let school = 'all';
+    const shapeSel = $('#spellShape'), roleSel = $('#spellRole'), bodySel = $('#spellBodyType'), q = $('#spellSearch');
+    const groups = Object.keys(SP.groups).filter((g) => SP.spells.some((s) => s.group === g));
+    shapeSel.innerHTML = '<option value="">Any shape</option>' + groups.map((g) => '<option value="' + esc(g) + '">' + esc(SP.groups[g]) + '</option>').join('');
+    roleSel.innerHTML = '<option value="">Any role</option>' + SP.roleOrder.map((r) => '<option value="' + esc(r) + '">' + esc(SP.roles[r]) + '</option>').join('');
+    $('#spellSchool').innerHTML = '<button type="button" class="chip on" data-s="all">All</button>' + SP.schoolOrder.map((k) => '<button type="button" class="chip" data-s="' + esc(k) + '">' + esc(SP.schools[k]) + '</button>').join('');
+    const draw = () => {
+      const t = q.value.trim().toLowerCase();
+      const list = SP.spells.filter((s) => (school === 'all' || s.school === school) && (!shapeSel.value || s.group === shapeSel.value) &&
+        (!roleSel.value || s.roles.includes(roleSel.value)) && (!bodySel.value || s.noClip || s.bodies.includes(bodySel.value)) &&
+        (!t || (s.name + ' ' + (s.desc || '') + ' ' + (SP.groups[s.group] || '') + ' ' + (s.status || '')).toLowerCase().includes(t)));
+      $('#spellCount').textContent = list.length + ' of ' + SP.spells.length + ' spells';
+      grid.innerHTML = list.map((s) => '<button type="button" class="mcard" data-k="' + esc(s.key) + '"><div class="mh"><b>' + esc(s.name) + '</b><span class="lv">' + esc(SP.schools[s.school] || s.school) + '</span></div>' +
+        '<div class="tt">' + esc(s.desc || '') + '</div><div class="meta"><span class="tag">' + esc(SP.groups[s.group] || s.group) + '</span><span class="tag">' + esc(range(s)) + '</span>' +
+        '<span class="tag">every ' + esc(secs(s.cd)) + '</span>' + (s.status ? '<span class="tierchip miniboss">' + esc(s.status) + '</span>' : '') + '</div></button>').join('') ||
+        '<p class="count">No spell matches. Clear a filter.</p>';
+    };
+    [shapeSel, roleSel, bodySel].forEach((el) => el.addEventListener('change', draw));
+    q.addEventListener('input', draw);
+    $('#spellSchool').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      school = b.dataset.s;
+      $$('.chip', $('#spellSchool')).forEach((c) => c.classList.toggle('on', c === b));
+      draw();
+    });
+    grid.addEventListener('click', (e) => { const c = e.target.closest('.mcard'); if (c) openSpell(c.dataset.k); });
+    $('#spellDlg').addEventListener('click', (e) => { if (e.target.id === 'spellDlg') e.target.close(); });
+    draw();
+  }
+
   // ------------------------------------------------------------------ tables + fixes
   function tableFilter(input, rows, draw) {
     input.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); draw(rows.filter((r) => !q || r.join(' ').toLowerCase().includes(q))); });
@@ -263,11 +325,13 @@
         .forEach((x) => out.push({ href: x.href, title: x.title, sub: x.sub }));
       R.rows.filter((r) => (en(r.name) + ' ' + en(r.title) + ' ' + r.key).toLowerCase().includes(q)).slice(0, 5)
         .forEach((r) => out.push({ href: r.key === 'trolllord' ? '#troll' : '#monsters', title: en(r.name), sub: 'Monster · ' + (TIER[r.tier] || r.tier) + ' · level ' + r.level, mon: r.key }));
+      (SP.spells || []).filter((x) => (x.name + ' ' + (x.desc || '')).toLowerCase().includes(q)).slice(0, 5)
+        .forEach((x) => out.push({ href: '#spells', title: x.name, sub: 'Spell · ' + (SP.schools[x.school] || x.school) + ' · ' + (SP.groups[x.group] || x.group), spell: x.key }));
       COMMANDS.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4).forEach((r) => out.push({ href: '#commands', title: r[0], sub: 'Command · ' + r[2] }));
       CONFIG.filter((r) => (r[0] + ' ' + r[2]).toLowerCase().includes(q)).slice(0, 4).forEach((r) => out.push({ href: '#config', title: r[0], sub: 'Setting · ' + r[2] }));
       FAQ.filter((f) => (f[0] + ' ' + f[1]).toLowerCase().includes(q)).slice(0, 3).forEach((f) => out.push({ href: '#faq-' + FAQ.indexOf(f), title: f[0], sub: 'Problem & fix' }));
       sections.filter((s) => s.text.includes(q)).slice(0, 5).forEach((s) => out.push({ href: '#' + s.id, title: s.title, sub: 'Section' }));
-      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.mon ? ' data-mon="' + esc(o.mon) + '"' : '') + '>' + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
+      box.innerHTML = out.map((o, i) => '<a href="' + o.href + '" data-i="' + i + '"' + (o.mon ? ' data-mon="' + esc(o.mon) + '"' : '') + (o.spell ? ' data-spell="' + esc(o.spell) + '"' : '') + '>' + esc(o.title) + '<small>' + esc(o.sub) + '</small></a>').join('') ||
         '<a href="#faq">Nothing found<small>Try Problems &amp; fixes</small></a>';
       box.classList.add('open');
     };
@@ -287,6 +351,7 @@
       const a = e.target.closest('a'); if (!a) return;
       box.classList.remove('open');
       if (a.dataset.mon) setTimeout(() => openMonster(a.dataset.mon), 350);
+      if (a.dataset.spell) setTimeout(() => openSpell(a.dataset.spell), 350);
       const h = a.getAttribute('href');
       if (h.startsWith('#faq-')) setTimeout(() => { const d = $(h); if (d) d.open = true; }, 50);
     });
@@ -298,7 +363,9 @@
 
   // ------------------------------------------------------------------ boot
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme(); initNav(); initTabs(); initInstall(); initMonsters(); initSolo(); initRing(); initTables(); initSearch();
+    initTheme(); initNav(); initTabs(); initInstall(); initMonsters(); initSolo(); initRing(); initSpellLib(); initTables(); initSearch();
+    const bs = $$('#bossSteps > li');
+    bs.forEach((li, i) => li.addEventListener('click', () => bs.forEach((x, j) => { x.classList.toggle('done', j < i); x.classList.toggle('now', j === i); })));
     $$('pre').forEach(addCopy);
   });
 })();
