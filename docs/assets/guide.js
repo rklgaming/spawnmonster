@@ -149,21 +149,50 @@
     update();
   }
 
+
+  // ------------------------------------------------------------------ the game's icons (assets/icons.js)
+  const IC = window.ICONS || { crest: {}, kind: {}, glyph: {}, ui: {}, el: {} };
+  const elCol = (e) => IC.el[e] || IC.el.physical || '#c4b49a';
+  const gi = (svg, color, cls) => (svg ? '<span class="gi' + (cls ? ' ' + cls : '') + '"' + (color ? ' style="--c:' + color + '"' : '') + '>' + svg + '</span>' : '');
+  const kindIc = (k, el) => gi(IC.kind[k] || IC.kind.self, el ? elCol(el) : null);
+  const uiIc = (id, cls) => gi(IC.ui[id], null, cls);
+  const elChip = (e, label) => '<span class="elc" style="--c:' + elCol(e) + '">' + gi(IC.ui.diamond) + esc(label || e) + '</span>';
+  const crestOf = (r) => '<span class="crest" style="--c:' + elCol(r.element) + '">' + (r.key === 'trolllord' ? '<img src="img/trolllord_card.webp" alt="">' : (IC.crest.human || '')) + '</span>';
+  function initIcons() {
+    const NAV = { overview: 'diamond', install: 'plus', players: 'star', monsters: 'claw', troll: 'crown', menu: 'gear', arena: 'gate', make: 'edit', spells: 'book',
+      newboss: 'crown', howto: 'info', commands: 'play', config: 'gear', faq: 'warn', glossary: 'book' };
+    $$('.side a[href^="#"]').forEach((a) => {
+      const id = NAV[a.getAttribute('href').slice(1)];
+      const num = $('.num', a);
+      if (id && IC.ui[id] && num) num.insertAdjacentHTML('afterend', uiIc(id));
+    });
+    const TAB = { roster: 'claw', spots: 'pin', more: 'loot', bosses: 'globe', plates: 'eye' };
+    $$('.tabs[data-group="menu"] button').forEach((b) => { const id = TAB[b.dataset.tab]; if (id) b.insertAdjacentHTML('afterbegin', uiIc(id)); });
+    const P = [['stun', 'Stunned', 'You cannot act for a moment.'], ['root', 'Rooted', 'You cannot move, but you can still fight.'],
+      ['slow', 'Slowed', 'You move slower for a while.'], ['blind', 'Blinded', 'Your view is covered for a moment.']];
+    const pf = $('#fxPlayer');
+    if (pf) pf.innerHTML = P.map((p) => '<div>' + gi(IC.glyph[p[0]], '#e8915a') + '<span><b>' + esc(p[1]) + '</b><br>' + esc(p[2]) + '</span></div>').join('');
+    const M = [['burning', 'Burning', 'fire'], ['chilled', 'Chilled', 'ice'], ['wet', 'Wet', 'water'], ['rooted', 'Rooted', 'nature'], ['hexed', 'Hexed', 'hex'],
+      ['bleeding', 'Bleeding', 'blood'], ['blessed', 'Blessed', 'holy'], ['miasma', 'Miasma', 'nature']];
+    const mf = $('#fxMarks');
+    if (mf) mf.innerHTML = M.map((m) => '<div>' + gi(IC.glyph[m[0]], elCol(m[2])) + '<span><b>' + esc(m[1]) + '</b></span></div>').join('');
+  }
+
   // ------------------------------------------------------------------ the monsters
   const fmt = (n) => (n == null ? '-' : Number(n).toLocaleString('en-US'));
   function abilityList(r) {
     const byPhase = {};
     r.abilities.forEach((a) => { const p = a.phase || 1; (byPhase[p] = byPhase[p] || []).push(a); });
     return Object.keys(byPhase).sort().map((p) => (r.phases > 1 ? '<h4>' + (p === '1' ? 'From the start' : 'Phase ' + p) + '</h4>' : '') +
-      '<ul class="ab">' + byPhase[p].map((a) => '<li>' + esc(en(a)) + (a.kind && KIND[a.kind] ? ' <span class="count">(' + esc(KIND[a.kind]) + ')</span>' : '') + '</li>').join('') + '</ul>').join('');
+      '<ul class="ab">' + byPhase[p].map((a) => '<li>' + kindIc(a.kind, r.element) + esc(en(a)) + (a.kind && KIND[a.kind] ? ' <span class="count">(' + esc(KIND[a.kind]) + ')</span>' : '') + '</li>').join('') + '</ul>').join('');
   }
   function openMonster(key) {
     const r = R.rows.find((x) => x.key === key);
     if (!r) return;
-    const img = key === 'trolllord' ? '<img src="img/trolllord_card.webp" alt="">' : '';
+    const img = key === 'trolllord' ? '<img src="img/trolllord_card.webp" alt="">' : crestOf(r).replace('class="crest"', 'class="crest" style="width:84px;height:84px;--c:' + elCol(r.element) + '"');
     $('#monBody').innerHTML = '<div class="dlg-head">' + img + '<div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(en(r.name)) + '</b>' +
       '<div class="count">' + esc(en(r.title)) + '</div><div class="meta" style="display:flex;gap:6px;margin-top:6px"><span class="tierchip ' + esc(r.tier) + '">' + esc(TIER[r.tier] || r.tier) +
-      '</span><span class="tag">Level ' + esc(r.level) + '</span><span class="tag">' + fmt(r.hp) + ' HP</span><span class="tag">' + esc(r.element) + '</span></div></div>' +
+      '</span><span class="tag">Level ' + esc(r.level) + '</span><span class="tag">' + fmt(r.hp) + ' HP</span>' + elChip(r.element) + '</div></div>' +
       '<button type="button" class="iconbtn" id="monClose" aria-label="Close" style="margin-left:auto">&times;</button></div>' +
       '<div class="dlg-body"><p class="count">Spawn it: <code>/spawnmob ' + esc(key) + '</code>' + (key === 'trolllord' ? ' &middot; <code>/spawnboss trolllord here</code>' : '') +
       '. These are the starting values; change them in its editor.</p><h4>Attacks (' + r.abilities.length + ')</h4>' + abilityList(r) + '</div>';
@@ -177,8 +206,8 @@
     const gob = R.rows.filter((r) => r.key !== 'trolllord');
     const draw = () => {
       grid.innerHTML = gob.filter((r) => tier === 'all' || r.tier === tier).map((r) =>
-        '<button type="button" class="mcard" data-k="' + esc(r.key) + '"><div class="mh"><b>' + esc(en(r.name)) + '</b><span class="lv">Lv ' + esc(r.level) + '</span></div>' +
-        '<div class="tt">' + esc(en(r.title)) + '</div><div class="meta"><span class="tierchip ' + esc(r.tier) + '">' + esc(TIER[r.tier] || r.tier) + '</span>' +
+        '<button type="button" class="mcard" data-k="' + esc(r.key) + '"><div class="mrow">' + crestOf(r) + '<div><div class="mh"><b>' + esc(en(r.name)) + '</b><span class="lv">Lv ' + esc(r.level) + '</span></div>' +
+        '<div class="tt">' + esc(en(r.title)) + '</div></div></div><div class="meta"><span class="tierchip ' + esc(r.tier) + '">' + esc(TIER[r.tier] || r.tier) + '</span>' + elChip(r.element) +
         '<span class="tag">' + fmt(r.hp) + ' HP</span><span class="tag">' + r.abilities.length + ' attacks</span></div></button>').join('');
     };
     draw();
@@ -244,6 +273,8 @@
     summonKey: 'It calls helpers: pick which monster on its attack card.' };
   const STATUS = { stun: 'Stuns', root: 'Roots (cannot move)', blind: 'Blinds' };
   const secs = (ms) => (ms == null ? '-' : (Math.round(ms / 100) / 10) + ' s');
+  const SCHOOL_EL = { earth: 'physical', poison: 'nature' };
+  const schoolEl = (k) => SCHOOL_EL[k] || k;
   const range = (s) => (s.max == null ? '-' : (s.min || 0) + ' - ' + s.max + ' m');
   const dmg = (d) => (Array.isArray(d) ? d[0] + ' - ' + d[1] : (d == null ? '-' : d));
   function openSpell(key) {
@@ -253,7 +284,7 @@
     const facts = [['Element', SP.schools[s.school] || s.school], ['Shape', SP.groups[s.group] || s.group], ['Damage', dmg(s.dmg) + (s.band ? ' (' + s.band + ')' : '')],
       ['Reach', range(s)], ['Cooldown', secs(s.cd)], ['Warning time', secs(s.warn)], ['Effect', s.status ? (STATUS[s.status] || s.status) + ' ' + secs(s.statusMs) : '-'],
       ['Bodies', bodies], ['Roles', s.roles.map((r) => SP.roles[r] || r).join(', ') || '-']];
-    $('#spellBody').innerHTML = '<div class="dlg-head"><div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(s.name) + '</b><div class="count">' + esc(s.tl || '') + '</div></div>' +
+    $('#spellBody').innerHTML = '<div class="dlg-head"><span class="crest" style="--c:' + elCol(schoolEl(s.school)) + ';padding:9px">' + (IC.kind[s.kind] || IC.kind.self) + '</span><div><b style="font-family:Cinzel,serif;font-size:20px">' + esc(s.name) + '</b><div class="count">' + esc(s.tl || '') + '</div></div>' +
       '<button type="button" class="iconbtn" id="spellClose" aria-label="Close" style="margin-left:auto">&times;</button></div><div class="dlg-body"><p>' + esc(s.desc || '') + '</p>' +
       '<div class="tbl-wrap"><table class="tbl"><tbody>' + facts.map((f) => '<tr><td style="width:9rem"><b>' + esc(f[0]) + '</b></td><td>' + esc(f[1]) + '</td></tr>').join('') + '</tbody></table></div>' +
       (s.needs.length ? '<p class="count">' + s.needs.map((n) => esc(NEEDS[n] || n)).join(' ') + '</p>' : '') +
@@ -270,16 +301,16 @@
     const groups = Object.keys(SP.groups).filter((g) => SP.spells.some((s) => s.group === g));
     shapeSel.innerHTML = '<option value="">Any shape</option>' + groups.map((g) => '<option value="' + esc(g) + '">' + esc(SP.groups[g]) + '</option>').join('');
     roleSel.innerHTML = '<option value="">Any role</option>' + SP.roleOrder.map((r) => '<option value="' + esc(r) + '">' + esc(SP.roles[r]) + '</option>').join('');
-    $('#spellSchool').innerHTML = '<button type="button" class="chip on" data-s="all">All</button>' + SP.schoolOrder.map((k) => '<button type="button" class="chip" data-s="' + esc(k) + '">' + esc(SP.schools[k]) + '</button>').join('');
+    $('#spellSchool').innerHTML = '<button type="button" class="chip on" data-s="all">All</button>' + SP.schoolOrder.map((k) => '<button type="button" class="chip" data-s="' + esc(k) + '">' + gi(IC.ui.diamond, elCol(schoolEl(k))) + esc(SP.schools[k]) + '</button>').join('');
     const draw = () => {
       const t = q.value.trim().toLowerCase();
       const list = SP.spells.filter((s) => (school === 'all' || s.school === school) && (!shapeSel.value || s.group === shapeSel.value) &&
         (!roleSel.value || s.roles.includes(roleSel.value)) && (!bodySel.value || s.noClip || s.bodies.includes(bodySel.value)) &&
         (!t || (s.name + ' ' + (s.desc || '') + ' ' + (SP.groups[s.group] || '') + ' ' + (s.status || '')).toLowerCase().includes(t)));
       $('#spellCount').textContent = list.length + ' of ' + SP.spells.length + ' spells';
-      grid.innerHTML = list.map((s) => '<button type="button" class="mcard" data-k="' + esc(s.key) + '"><div class="mh"><b>' + esc(s.name) + '</b><span class="lv">' + esc(SP.schools[s.school] || s.school) + '</span></div>' +
+      grid.innerHTML = list.map((s) => '<button type="button" class="mcard" data-k="' + esc(s.key) + '"><div class="mh"><b><span class="sp-ic">' + kindIc(s.kind, schoolEl(s.school)) + '</span>' + esc(s.name) + '</b>' + elChip(schoolEl(s.school), SP.schools[s.school] || s.school) + '</div>' +
         '<div class="tt">' + esc(s.desc || '') + '</div><div class="meta"><span class="tag">' + esc(SP.groups[s.group] || s.group) + '</span><span class="tag">' + esc(range(s)) + '</span>' +
-        '<span class="tag">every ' + esc(secs(s.cd)) + '</span>' + (s.status ? '<span class="tierchip miniboss">' + esc(s.status) + '</span>' : '') + '</div></button>').join('') ||
+        '<span class="tag">every ' + esc(secs(s.cd)) + '</span>' + (s.status ? '<span class="tierchip miniboss">' + gi(IC.glyph[s.status]) + ' ' + esc(STATUS[s.status] || s.status) + '</span>' : '') + '</div></button>').join('') ||
         '<p class="count">No spell matches. Clear a filter.</p>';
     };
     [shapeSel, roleSel, bodySel].forEach((el) => el.addEventListener('change', draw));
@@ -363,7 +394,7 @@
 
   // ------------------------------------------------------------------ boot
   document.addEventListener('DOMContentLoaded', () => {
-    initTheme(); initNav(); initTabs(); initInstall(); initMonsters(); initSolo(); initRing(); initSpellLib(); initTables(); initSearch();
+    initIcons(); initTheme(); initNav(); initTabs(); initInstall(); initMonsters(); initSolo(); initRing(); initSpellLib(); initTables(); initSearch();
     const bs = $$('#bossSteps > li');
     bs.forEach((li, i) => li.addEventListener('click', () => bs.forEach((x, j) => { x.classList.toggle('done', j < i); x.classList.toggle('now', j === i); })));
     $$('pre').forEach(addCopy);

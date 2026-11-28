@@ -524,3 +524,23 @@ details.help > div { padding: 0 14px 10px; font-size: .9rem; }
 .ringdemo svg { width: 220px; height: 220px; }
 @media (max-width: 640px) { .ringdemo { grid-template-columns: 1fr; } .ringdemo svg { margin: 0 auto; } }
 .free { display: inline-block; background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; }
+
+/* game icons */
+.gi { display: inline-flex; width: 16px; height: 16px; vertical-align: -3px; color: var(--c, currentColor); flex: none; }
+.gi svg { width: 100%; height: 100%; }
+.gi.lg { width: 20px; height: 20px; vertical-align: -4px; }
+.crest { flex: none; width: 46px; height: 46px; border-radius: 50%; color: var(--c, var(--gold)); background: #0b0c0f; border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 55%, transparent);
+  display: grid; place-items: center; overflow: hidden; }
+.crest svg { width: 100%; height: 100%; }
+.crest img { width: 100%; height: 100%; object-fit: cover; }
+.mcard .mrow { display: flex; gap: 10px; align-items: center; }
+.mcard .mrow > div { flex: 1; min-width: 0; }
+.elc { display: inline-flex; align-items: center; gap: 4px; font-size: .74rem; font-weight: 600; color: var(--c); }
+.elc .gi { width: 11px; height: 11px; vertical-align: 0; }
+.side a .gi { width: 15px; height: 15px; margin-right: 6px; opacity: .85; color: var(--gold); }
+.tabs button .gi { margin-right: 5px; color: var(--gold); }
+.ab li .gi, .sp-ic .gi { margin-right: 6px; }
+.fx { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 10px 0; }
+.fx div { display: flex; gap: 8px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .86rem; }
+.fx .gi { width: 20px; height: 20px; margin-top: 1px; }
+.chips .chip .gi { width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; }

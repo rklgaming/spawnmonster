@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/guide.css?v=2">
+<link rel="stylesheet" href="assets/guide.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26l4-14 6 6 6-6 4 14z' fill='%23d8b25a'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23d8b25a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -185,6 +185,11 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
     <figure><img src="img/hud_toasts.webp" alt="Messages at the side of the screen" loading="lazy"><figcaption>Short messages: a boss wakes up, a warband is called.</figcaption></figure>
   </div>
   <figure class="pic"><img src="img/hud_troll_defeated.webp" alt="The Troll Lord defeated banner" loading="lazy"><figcaption>The banner when the Troll Lord falls.</figcaption></figure>
+  <h3>Effects from monster attacks</h3>
+  <p>Some attacks put an effect on you. Get out of the warning shape on the ground to avoid it.</p>
+  <div class="fx" id="fxPlayer"></div>
+  <p class="count">The name plate also shows the marks your players' magic puts on a monster, like these:</p>
+  <div class="fx" id="fxMarks"></div>
   <h3>The arena, for players</h3>
   <p>When an admin opens an arena portal, walk up to the gate and press <kbd>E</kbd>. You stand in our colosseum in the sky with the other
     fighters; the boss comes after a 10-second countdown. In the arena you are <b>knocked out</b> instead of killed; when the round ends (win or lose)
@@ -505,7 +510,8 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
 
 <script src="assets/roster.js?v=1"></script>
 <script src="assets/spells.js?v=1"></script>
+<script src="assets/icons.js?v=1"></script>
 <script src="assets/visual.js?v=2"></script>
-<script src="assets/guide.js?v=2"></script>
+<script src="assets/guide.js?v=3"></script>
 </body>
 </html>
