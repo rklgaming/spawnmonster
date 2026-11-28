@@ -305,12 +305,6 @@ window.ROSTER = {
      "phase": null
     },
     {
-     "en": "Spine of the Earth",
-     "tl": "Gulugod ng Lupa",
-     "kind": "line",
-     "phase": null
-    },
-    {
      "en": "Stomp",
      "tl": "Yapak",
      "kind": "circle",
@@ -335,21 +329,9 @@ window.ROSTER = {
      "phase": 2
     },
     {
-     "en": "Deafening Roar",
-     "tl": "Bingi-ng Atungal",
-     "kind": "circle",
-     "phase": 2
-    },
-    {
      "en": "Earthshatter",
      "tl": "Basag-Lupa",
      "kind": "circle",
-     "phase": 2
-    },
-    {
-     "en": "Mountain's Fall",
-     "tl": "Pagguho ng Bundok",
-     "kind": "multi",
      "phase": 2
     },
     {
@@ -359,21 +341,9 @@ window.ROSTER = {
      "phase": 2
     },
     {
-     "en": "Avalanche Charge",
-     "tl": "Daluyong na Lusob",
-     "kind": "pounce",
-     "phase": 3
-    },
-    {
      "en": "Mountain Breaker",
      "tl": "Durog-Bundok",
-     "kind": "safezone",
-     "phase": 3
-    },
-    {
-     "en": "Primal Stone Wrath",
-     "tl": "Poot ng Sinaunang Bato",
-     "kind": "ring",
+     "kind": "circle",
      "phase": 3
     },
     {

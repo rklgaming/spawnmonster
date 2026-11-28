@@ -50,6 +50,7 @@
     ['Config.Admin.Groups', 'admin, superadmin, owner ...', 'Framework groups that count as admin when you have no add_ace line.'],
     ['Config.Editor.AddonPeds.Enabled', 'true', 'Leave on: it lets the editor use models from your other resources.'],
     ['Config.World.Announce.Style', "'card'", "'card' = the world boss announcement is a small card at the top left. 'splash' = the big banner across the screen."],
+    ['Config.Combat.Variety.Enabled', 'true', 'true = bosses do not use the same attack twice in a row, and attacks they have not used for a while come more often.'],
     ['Config.Ui.BossHud.Chip.Enabled', 'false', 'true = a small world boss line at the top left with its health and distance (e.g. Troll Lord 63 % 1.2 km).'],
     ['Config.Sound.Admin.Enabled', 'true', 'false = sounds can only be changed in config.lua (Settings -> Sounds shows a note).'],
     ['Config.Sound.Admin.MaxCustom', '32', 'How many own sounds Settings -> Sounds may add.'],

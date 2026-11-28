@@ -15,7 +15,7 @@ menu, the arena, how-tos in plain words and fixes.
 | | |
 |---|---|
 | **6 goblins** | Goblin (Lv 5), Hooded Goblin (Lv 7), Goblin Archer (Lv 16), Goblin Warrior (Lv 19), Goblin Shaman (Lv 20) and the Greedy Goblin (Lv 23, a mini boss who leads the Goblin Warband). Each with its own attacks. |
-| **The Troll Lord** | A level 65 world boss: 80,000 health, 17 attacks in three phases, a warband he calls in. He can come back by himself on a timetable. |
+| **The Troll Lord** | A level 65 world boss: 80,000 health, 8 attacks in three phases, plus a stone skin, a heal, a frenzy and a warband he calls in. He mixes his attacks and does not use the same one twice in a row. He can come back by himself on a timetable. |
 | **The admin menu** | `/spawnmenu`: change any monster, spawn spots, groups, loot tables, the world boss times, the name plates, the sounds. Saved on the server, works at once. |
 | **The arena portal** | Open a portal anywhere; players walk in and fight a boss on our colosseum in the sky (its own routing bucket), then walk back out. Works with one player. |
 | **Arena maps** | Build your own arena maps from pieces: 3 sizes, 4 wall pieces, 6 props, a live preview in the world. |
