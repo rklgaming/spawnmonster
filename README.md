@@ -18,7 +18,7 @@ menu, the arena, how-tos in plain words and fixes.
 | **The Troll Lord** | A level 65 world boss: 80,000 health, 8 attacks in three phases, plus a stone skin, a heal, a frenzy and a warband he calls in. He mixes his attacks and does not use the same one twice in a row. He can come back by himself on a timetable. |
 | **The admin menu** | `/spawnmenu`: change any monster, spawn spots, groups, loot tables, the world boss times, the name plates, the sounds. Saved on the server, works at once. |
 | **The arena portal** | Open a portal anywhere; players walk in and fight a boss on our colosseum in the sky (its own routing bucket), then walk back out. Works with one player. |
-| **Arena maps** | Build your own arena maps from pieces: 3 sizes, 4 wall pieces, 6 props, a live preview in the world. |
+| **Arena maps** | Build your own arena maps from pieces: 3 sizes, 4 wall pieces, 6 props. Build them on a plan in the menu, or stand inside the map and build it there (`/arenaedit`). |
 | **Make your own monsters** | Any ped (GTA, ours, or your own ped pack) in 8 guided steps: model, role, strength, behaviour, attacks, weapon, look, review. [Step-by-step guide](https://rklgaming.github.io/spawnmonster/#make). |
 | **91 ready spells** | Fire, ice, lightning, earth, nature, poison, water, wind, shadow, holy, arcane and physical attacks to give any monster. [See them all](https://rklgaming.github.io/spawnmonster/#spells). |
 | **Make your own bosses** | Phases, waves of helpers, any spell of the library, its own loot, and the world boss timetable. [How](https://rklgaming.github.io/spawnmonster/#newboss). |

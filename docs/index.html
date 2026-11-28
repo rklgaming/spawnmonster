@@ -18,7 +18,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <a class="brand" href="#overview">RKL <span>Spawn Monster</span> <small>Guide</small></a>
-  <span class="badge">free pack &middot; 4.23</span>
+  <span class="badge">free pack &middot; 4.25</span>
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search: how to, monsters, arena, words ... ( / )" autocomplete="off" aria-label="Search the guide">
@@ -303,7 +303,8 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
   <figure class="shot" data-shot="arena_tab"></figure>
 
   <h3>Make your own arena map</h3>
-  <p>Arena maps are built from pieces, like building blocks. <b>Live &rarr; Arena &rarr; Arena maps &rarr; Edit</b> (or <b>New map</b>) opens a plan seen from above.</p>
+  <p>Arena maps are built from pieces, like building blocks. Build them <b>on a plan</b> in the menu, or <a href="#arena-world">in the world</a>, standing
+    inside the map. <b>Live &rarr; Arena &rarr; Arena maps &rarr; Edit</b> (or <b>New map</b>) opens the plan, seen from above.</p>
   <figure class="shot" data-shot="arena_editor"></figure>
   <div class="ringdemo">
     <svg id="ringSvg" viewBox="-60 -60 120 120" aria-label="Arena size preview"></svg>
@@ -322,6 +323,33 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
   </div>
   <div class="note"><b>Preview in world</b> puts you on the map alone (in your own routing bucket). Every change you make in the plan shows there at once, so you can walk
     around and check it. <b>Leave preview</b> (also on the Arena tab) brings you back. <b>Save</b> keeps the map; then pick it in the map list when you open a portal.</div>
+
+  <h3 id="arena-world">Build it in the world</h3>
+  <p>Rather stand inside the map while you build it? Press <b>Build in world</b> on a map in <b>Live &rarr; Arena &rarr; Arena maps</b> (the plan has the
+    button too), or type <code>/arenaedit</code> and a map id, e.g. <code>/arenaedit colosseum</code>. A new id starts a new map. You are put on the map
+    alone, in your own <span class="term">routing bucket</span>, and fly around it with a free camera. A bar shows at the top of the screen and a panel on the right.</p>
+  <figure class="shot" data-shot="arena_world"></figure>
+  <div class="cards">
+    <div class="card"><h4>Select</h4><p>Click a prop, a wall or the blue start arrow. Drag the <span class="term">gizmo</span>'s arrows or square to move it,
+      its ring to turn it. <kbd>Shift</kbd> + drag makes a copy.</p></div>
+    <div class="card"><h4>Props</h4><p>Pick a prop in the panel, then click the floor to put it down. <kbd>R</kbd> turns it, <kbd>Backspace</kbd> goes
+      back to Select. Up to 48 props.</p></div>
+    <div class="card"><h4>Walls</h4><p>Pick a wall piece, then click a wall slot to give it that piece. <kbd>Shift</kbd> + click gives it to every slot.</p></div>
+  </div>
+  <h4>The keys</h4>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>Right mouse held</td><td>Look around. A short right click selects.</td></tr>
+    <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Fly. <kbd>Space</kbd> up, <kbd>C</kbd> down, <kbd>Shift</kbd> fast, <kbd>Ctrl</kbd> slow, the mouse wheel along the cursor.</td></tr>
+    <tr><td>Left click or <kbd>E</kbd></td><td>Select, put down or paint (what the panel's top line says).</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Turn (<kbd>Shift</kbd> + <kbd>R</kbd> back). On a wall slot: the next piece.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Copy and paste a prop or a wall piece.</td></tr>
+    <tr><td><kbd>X</kbd> or <kbd>Delete</kbd></td><td>Delete the prop. <kbd>Backspace</kbd>: back to Select, or let go.</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / redo.</td></tr>
+    <tr><td><kbd>Left Alt</kbd></td><td>Fly without the cursor (left click or <kbd>E</kbd> then works at the centre of the screen). Again = the cursor is back.</td></tr>
+  </tbody></table></div>
+  <div class="note"><b>The plan and the world editor change the same maps:</b> save in one, open it in the other. <b>Overview</b> shows the whole map from
+    above, <b>Walk</b> lets you try it on foot (<kbd>Left Alt</kbd> = back to building). <b>Leave</b> takes you back where you were; with unsaved changes,
+    click it twice.</div>
 </section>
 
 <!-- ============================================================ MAKE YOUR OWN MONSTER -->
@@ -521,10 +549,10 @@ add_ace group.admin rklspawnmonster.admin allow</code></pre>
 <dialog class="mdlg" id="monDlg"><div id="monBody"></div></dialog>
 <dialog class="mdlg" id="spellDlg"><div id="spellBody"></div></dialog>
 
-<script src="assets/roster.js?v=1"></script>
+<script src="assets/roster.js?v=2"></script>
 <script src="assets/spells.js?v=1"></script>
 <script src="assets/icons.js?v=1"></script>
-<script src="assets/visual.js?v=3"></script>
-<script src="assets/guide.js?v=5"></script>
+<script src="assets/visual.js?v=4"></script>
+<script src="assets/guide.js?v=6"></script>
 </body>
 </html>
